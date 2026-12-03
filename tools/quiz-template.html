@@ -1,0 +1,180 @@
+<title>Physics Most-Missed Quizzes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: lab-notebook sheet. Unit tabs across the top, one question card at a time down a single reading column, score strip pinned to the unit header. */
+:root {
+  --paper: #f3f5f9; --sheet: #ffffff; --ink: #172338; --muted: #56627a; --line: #d3dae6;
+  --navy: #1f3864; --navy-soft: #e3eaf6; --signal: #b8540a;
+  --good: #1d6b3a; --good-soft: #e1f2e6; --bad: #a3231f; --bad-soft: #fbe6e4;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0f1522; --sheet: #182132; --ink: #e8edf6; --muted: #a2aec4; --line: #2e3a50;
+  --navy: #9db9ee; --navy-soft: #22304a; --signal: #f0a35c;
+  --good: #7fd49b; --good-soft: #17352a; --bad: #f29a94; --bad-soft: #3b1f20; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0f1522; --sheet: #182132; --ink: #e8edf6; --muted: #a2aec4; --line: #2e3a50;
+  --navy: #9db9ee; --navy-soft: #22304a; --signal: #f0a35c;
+  --good: #7fd49b; --good-soft: #17352a; --bad: #f29a94; --bad-soft: #3b1f20; color-scheme: dark }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.75rem; color: var(--navy); }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+.label { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: 600 .9rem var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.tab[aria-selected="true"] { background: var(--navy); color: var(--sheet); border-color: var(--navy); }
+.tab .best { font: 500 .75rem var(--mono); opacity: .85; }
+.tab .best.pass { color: var(--good); }
+.tab[aria-selected="true"] .best.pass { color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+.unit { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.unit h2 { font-size: 1.3rem; }
+.eq { font-style: italic; color: var(--muted); margin: 0; }
+.strip { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat b { font: 500 1.15rem var(--mono); font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 5px; flex-wrap: wrap; flex: 1 1 180px; }
+.dot { width: 22px; height: 8px; border-radius: 2px; background: var(--line); }
+.dot.ok { background: var(--good); } .dot.no { background: var(--bad); } .dot.now { outline: 2px solid var(--signal); outline-offset: 1px; }
+details.concepts summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+details.concepts ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.qnum { font: 500 .8rem var(--mono); color: var(--signal); }
+.qtext { font-size: 1.08rem; font-weight: 500; margin: 0; max-width: 65ch; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice { text-align: left; font: 400 1rem var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 11px 14px; cursor: pointer; display: flex; gap: 12px; align-items: baseline; min-width: 0; }
+.choice .key { font: 500 .85rem var(--mono); color: var(--muted); flex: none; }
+.choice:hover:not(:disabled) { border-color: var(--navy); }
+.choice:disabled { cursor: default; opacity: .75; }
+.choice.correct { background: var(--good-soft); border-color: var(--good); opacity: 1; }
+.choice.wrong { background: var(--bad-soft); border-color: var(--bad); opacity: 1; }
+.verdict { font-weight: 600; margin: 0; }
+.verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+.fb { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.fb p { margin: 0; max-width: 65ch; }
+.trap { color: var(--muted); font-size: .93rem; }
+.trap b { color: var(--signal); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: 600 .95rem var(--body); border-radius: 6px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--navy); background: var(--navy); color: var(--sheet); }
+.btn.ghost { background: transparent; color: var(--navy); }
+.result h3 { font-size: 1.35rem; }
+.result .big { font: 500 2.2rem var(--mono); font-variant-numeric: tabular-nums; }
+.missed { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.missed li span { color: var(--muted); display: block; font-size: .93rem; }
+footer { color: var(--muted); font-size: .85rem; }
+@media (max-width: 480px) { .unit, .card { padding: 16px; } h1 { font-size: 1.45rem; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="label">Physics · Grade 11 · Semester 1</div>
+    <h1>Most-Missed Questions</h1>
+    <p class="lede">Ten questions per unit, each built around a mistake students make most often. Answer, read the explanation, and aim for 8 out of 10 before the unit test.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Units"></nav>
+  <section class="unit" id="unit" aria-live="polite"></section>
+  <section class="card" id="stage"></section>
+  <footer>Your best scores are remembered in this browser only. Use g = 9.8 m/s² and ignore air resistance unless a question says otherwise.</footer>
+</div>
+
+<script>
+const UNITS = /*__DATA__*/[];
+const PASS = 8, KEYS = ['A', 'B', 'C', 'D'];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+let best = {};
+try { best = JSON.parse(localStorage.getItem('physics-quiz-best') || '{}') || {}; } catch (e) { best = {}; }
+const saveBest = () => { try { localStorage.setItem('physics-quiz-best', JSON.stringify(best)); } catch (e) {} };
+
+let state = null; // { unit, order: [question indexes], pos, results: {index: bool}, picked }
+
+function start(unit, order) {
+  state = { unit, order: order || unit.quiz.map((_, i) => i), pos: 0, results: {}, picked: null };
+  render();
+}
+function currentUnit() {
+  const h = (location.hash || '').slice(1);
+  return UNITS.find(u => u.slug === h) || UNITS[0];
+}
+function renderTabs() {
+  const tabs = $('tabs'); tabs.replaceChildren();
+  UNITS.forEach(u => {
+    const b = el('button', 'tab'); b.type = 'button'; b.id = 'tab-' + u.slug; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(u === state.unit));
+    b.append(el('span', '', u.num + '. ' + u.title));
+    if (best[u.slug] !== undefined) b.append(el('span', 'best' + (best[u.slug] >= PASS ? ' pass' : ''), best[u.slug] + '/' + u.quiz.length));
+    b.addEventListener('click', () => { if (location.hash.slice(1) === u.slug) start(u); else location.hash = u.slug; });
+    tabs.append(b);
+  });
+}
+function renderUnit() {
+  const u = state.unit, box = $('unit'); box.replaceChildren();
+  box.append(el('h2', '', 'Unit ' + u.num + ': ' + u.title), el('p', 'eq', u.eq));
+  const d = el('details', 'concepts'); d.append(el('summary', '', 'Key concepts in this unit'));
+  const ul = el('ul'); u.concepts.forEach(c => ul.append(el('li', '', c))); d.append(ul); box.append(d);
+  const strip = el('div', 'strip');
+  const done = Object.keys(state.results).length, right = Object.values(state.results).filter(Boolean).length;
+  const s1 = el('div', 'stat'); s1.append(el('span', 'label', 'This attempt'), el('b', '', right + ' / ' + done + ' correct'));
+  const s2 = el('div', 'stat'); s2.append(el('span', 'label', 'Best score'), el('b', '', best[u.slug] === undefined ? 'not yet taken' : best[u.slug] + ' / ' + u.quiz.length));
+  const dots = el('div', 'dots'); dots.setAttribute('aria-hidden', 'true');
+  state.order.forEach((qi, i) => { const r = state.results[qi]; dots.append(el('span', 'dot' + (r === true ? ' ok' : r === false ? ' no' : '') + (i === state.pos && state.pos < state.order.length ? ' now' : ''))); });
+  strip.append(s1, s2, dots); box.append(strip);
+}
+function renderQuestion() {
+  const u = state.unit, stage = $('stage'); stage.replaceChildren(); stage.className = 'card';
+  if (state.pos >= state.order.length) return renderResult();
+  const qi = state.order[state.pos], q = u.quiz[qi], answered = state.picked !== null;
+  stage.append(el('div', 'qnum', 'Question ' + (state.pos + 1) + ' of ' + state.order.length), el('p', 'qtext', q.q));
+  const list = el('div', 'choices');
+  q.c.forEach((text, i) => {
+    const b = el('button', 'choice'); b.type = 'button'; b.id = 'choice-' + i;
+    b.append(el('span', 'key', KEYS[i]), el('span', '', text));
+    if (answered) { b.disabled = true; if (i === q.a) b.classList.add('correct'); else if (i === state.picked) b.classList.add('wrong'); }
+    else b.addEventListener('click', () => { state.picked = i; state.results[qi] = i === q.a; render(); const n = $('next'); if (n) n.focus(); });
+    list.append(b);
+  });
+  stage.append(list);
+  if (answered) {
+    const ok = state.picked === q.a, fb = el('div', 'fb');
+    fb.append(el('p', 'verdict ' + (ok ? 'ok' : 'no'), ok ? 'Correct.' : 'Not quite. The answer is ' + KEYS[q.a] + '.'), el('p', '', q.why));
+    const t = el('p', 'trap'); t.append(el('b', '', 'Common mistake: '), document.createTextNode(q.trap)); fb.append(t);
+    const next = el('button', 'btn', state.pos + 1 < state.order.length ? 'Next question' : 'See results'); next.type = 'button'; next.id = 'next';
+    next.addEventListener('click', () => { state.pos++; state.picked = null; render(); });
+    const r = el('div', 'row'); r.append(next); fb.append(r); stage.append(fb);
+  }
+}
+function renderResult() {
+  const u = state.unit, stage = $('stage'); stage.classList.add('result');
+  const total = state.order.length, right = Object.values(state.results).filter(Boolean).length;
+  const full = total === u.quiz.length;
+  if (full && (best[u.slug] === undefined || right > best[u.slug])) { best[u.slug] = right; saveBest(); renderTabs(); renderUnit(); }
+  stage.append(el('div', 'label', full ? 'Unit ' + u.num + ' result' : 'Retry result'), el('div', 'big', right + ' / ' + total));
+  const pass = full ? right >= PASS : right === total;
+  stage.append(el('h3', '', pass ? (full ? 'Mastery target met.' : 'All missed questions fixed.') : (full ? 'Target is ' + PASS + ' out of ' + total + '. Review and try again.' : 'Some are still tricky. Reread the notes for these.')));
+  const missed = state.order.filter(qi => state.results[qi] === false);
+  if (missed.length) {
+    stage.append(el('div', 'label', 'Questions to review'));
+    const ol = el('ul', 'missed');
+    missed.forEach(qi => { const li = el('li', '', u.quiz[qi].q); li.append(el('span', '', 'Common mistake: ' + u.quiz[qi].trap)); ol.append(li); });
+    stage.append(ol);
+  }
+  const row = el('div', 'row');
+  if (missed.length) { const b = el('button', 'btn', 'Retry missed questions'); b.type = 'button'; b.id = 'retry-missed'; b.addEventListener('click', () => start(u, missed)); row.append(b); }
+  const again = el('button', 'btn' + (missed.length ? ' ghost' : ''), 'Restart this unit'); again.type = 'button'; again.id = 'restart'; again.addEventListener('click', () => start(u)); row.append(again);
+  const idx = UNITS.indexOf(u);
+  if (pass && full && idx + 1 < UNITS.length) { const n = el('button', 'btn ghost', 'Go to Unit ' + UNITS[idx + 1].num + ': ' + UNITS[idx + 1].title); n.type = 'button'; n.id = 'next-unit'; n.addEventListener('click', () => { location.hash = UNITS[idx + 1].slug; }); row.append(n); }
+  stage.append(row);
+}
+function render() { renderTabs(); renderUnit(); renderQuestion(); }
+window.addEventListener('hashchange', () => start(currentUnit()));
+start(currentUnit());
+</script>
