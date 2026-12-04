@@ -1,0 +1,210 @@
+module.exports = {
+  id: 'newton',
+  dir: '03-newtons-laws',
+  num: 3,
+  title: "Newton's Laws",
+  subtitle: 'Physics | Semester 1, Unit 3 | Forces, free-body diagrams, inertia, F = ma, action-reaction, friction',
+  weeks: 'Weeks 8–11',
+  essentialQuestion: 'How do the forces on an object determine how its motion changes?',
+  ngss: [
+    ['HS-PS2-1', 'Analyze data to support the claim that Newton\'s second law of motion describes the mathematical relationship among the net force on a macroscopic object, its mass, and its acceleration.'],
+    ['HS-PS2-4 (preview)', 'Use Newton\'s law of gravitation to describe gravitational forces between objects; weight (F = mg) is introduced here.'],
+    ['SEP 4 / CCC Cause and Effect', 'Analyzing and interpreting data from the force-and-acceleration lab; net force as the cause of acceleration.'],
+  ],
+  targets: [
+    'I can draw a free-body diagram and find the net force on an object.',
+    'I can use Newton\'s first law to explain motion when forces are balanced.',
+    'I can use F_net = ma to solve for force, mass, or acceleration.',
+    'I can identify action-reaction pairs and explain why they do not cancel.',
+    'I can tell mass from weight and calculate friction with f = μF_norm.',
+  ],
+  keyConcepts: [
+    ['Force', 'A push or pull on an object from another object, measured in newtons (N). A vector.'],
+    ['Net force', 'The vector sum of all forces on one object. Only the net force determines acceleration.'],
+    ['Inertia', 'An object\'s resistance to changes in its motion. More mass means more inertia.'],
+    ['Newton\'s first law', 'With zero net force, an object keeps a constant velocity (which includes staying at rest).'],
+    ['Newton\'s second law', 'a = F_net/m. Acceleration is in the direction of the net force.'],
+    ['Newton\'s third law', 'If A pushes on B, B pushes on A with an equal force in the opposite direction.'],
+    ['Weight vs. mass', 'Mass (kg) is the amount of matter. Weight (N) is the force of gravity: F_grav = mg.'],
+    ['Friction', 'A force that opposes sliding between surfaces: f = μF_norm.'],
+  ],
+  sections: [
+    {
+      title: '1. Forces and Free-Body Diagrams',
+      ixl: [['Physics F.1', "Newton's laws of motion"], ['Physics C.3', 'Add and subtract two-dimensional vectors: component form']],
+      rows: [
+        { cue: 'What are the common forces, and which object exerts each one?', notes: [
+          '**F_grav** (weight): Earth pulls the object down. **F_norm**: a surface pushes perpendicular to itself. **F_frict**: a surface pushes along itself, opposing sliding.',
+          '**F_tens**: a rope or string pulls. **F_app**: a person or object pushes or pulls. **F_air**: air resistance, opposing motion.',
+        ]},
+        { cue: 'How do you draw a free-body diagram and find the net force?', notes: [
+          'Draw the object as a dot or box. Draw one arrow for each force **on that object**, starting at the object, with length showing size. Label each arrow.',
+          'Add forces in each direction as vectors. Opposite forces subtract. Example: 50 N right and 20 N left gives **F_net = 30 N right**.',
+        ]},
+        { cue: 'How are mass and weight different?', notes: [
+          '**Mass** is the amount of matter, in kg. It is the same everywhere. **Weight** is the force of gravity, **F_grav = mg**, in N. It changes with location.',
+          'Worked example: a 60 kg student on Earth weighs 60 × 9.8 = **588 N**. On the Moon (g = 1.6 m/s²) the mass is still 60 kg, but the weight is 96 N.',
+        ]},
+      ],
+    },
+    {
+      title: "2. Newton's First Law (Inertia)",
+      ixl: [['Physics F.2', "Newton's first law of motion"]],
+      rows: [
+        { cue: "What does Newton's first law say?", notes: [
+          'An object at rest stays at rest, and an object in motion keeps moving at **constant velocity**, unless a **net force** acts on it.',
+          '**Inertia** is the tendency to keep doing what it is already doing. More mass means more inertia.',
+        ]},
+        { cue: 'Is a force needed to keep an object moving?', notes: [
+          '**No.** A net force is needed to **change** velocity, not to keep it. Objects on Earth slow down because friction is a force acting on them.',
+          'Constant velocity means **balanced forces** (F_net = 0). If you push a box at constant velocity with 40 N, friction is exactly 40 N.',
+        ]},
+      ],
+    },
+    {
+      title: "3. Newton's Second Law (F_net = ma)",
+      ixl: [['Physics F.3', "Newton's second law of motion"]],
+      rows: [
+        { cue: 'How are net force, mass, and acceleration related?', notes: [
+          '**a = F_net/m**, or **F_net = ma**. One newton is 1 kg·m/s².',
+          'Acceleration is **directly proportional** to net force and **inversely proportional** to mass. Double the force: double a. Double the mass: half a.',
+        ]},
+        { cue: 'A 10 kg box is pushed right with 50 N against 20 N of friction. What is its acceleration?', notes: [
+          'Object: the box. Horizontal forces: 50 N right, 20 N left. F_net = 50 − 20 = 30 N right.',
+          'a = F_net/m = 30 N ÷ 10 kg = **3.0 m/s² to the right**. Use the net force, not just the push.',
+        ]},
+        { cue: 'A 60 kg person stands on a scale in an elevator accelerating upward at 2.0 m/s². What does the scale read?', notes: [
+          'Forces on the person: F_norm up (the scale reading), F_grav = 588 N down. Net force is up.',
+          'F_norm − mg = ma, so F_norm = m(g + a) = 60 × (9.8 + 2.0) = **708 N**. At constant speed (a = 0) the scale reads 588 N, the normal weight.',
+        ]},
+      ],
+    },
+    {
+      title: "4. Newton's Third Law (Action-Reaction)",
+      ixl: [['Physics F.1', "Newton's laws of motion"]],
+      rows: [
+        { cue: "What does Newton's third law say?", notes: [
+          'Forces come in pairs. If object A exerts a force on object B, then B exerts a force on A that is **equal in size and opposite in direction**.',
+          'Name pairs by swapping the objects: "foot pushes ground backward" pairs with "ground pushes foot forward."',
+        ]},
+        { cue: 'Why do action-reaction forces not cancel each other?', notes: [
+          'They act on **different objects**. Forces only cancel when they act on the same object.',
+          'Careful: for a book on a table, F_grav and F_norm are equal and opposite but are **not** a third-law pair, because both act on the book. The pair to the book\'s weight is the book pulling up on Earth.',
+        ]},
+        { cue: 'A truck hits a bug. Which one feels the bigger force?', notes: [
+          '**Neither. The forces are equal.** The bug has a much bigger acceleration because its mass is tiny (a = F/m).',
+        ]},
+      ],
+    },
+    {
+      title: '5. Friction',
+      ixl: [['Physics F.3', "Newton's second law of motion"]],
+      rows: [
+        { cue: 'How do you calculate friction, and how do static and kinetic friction differ?', notes: [
+          '**f = μF_norm**, where μ is the coefficient of friction (no units).',
+          '**Static friction** acts on an object that is not sliding and matches the push up to a maximum (μ_s F_norm). **Kinetic friction** acts on a sliding object and is usually smaller.',
+        ]},
+        { cue: 'A 20 kg crate is pulled across a level floor with 100 N. The coefficient of kinetic friction is 0.30. What is its acceleration?', notes: [
+          'Vertical forces balance: F_norm = mg = 20 × 9.8 = 196 N.',
+          'Friction: f = μF_norm = 0.30 × 196 = 58.8 N.',
+          'F_net = 100 − 58.8 = 41.2 N. a = 41.2 ÷ 20 = **2.06 m/s²**.',
+        ]},
+      ],
+    },
+    {
+      title: '6. Labs and Measurement',
+      ixl: [['Physics A.2', 'Identify independent and dependent variables'], ['Physics A.3', 'Identify the experimental question'], ['Physics B.4', 'Calculations with significant figures']],
+      rows: [
+        { cue: 'In the cart and hanging-mass lab (HS-PS2-1), what are the variables for the force trials?', notes: [
+          '**Independent variable:** net force (the hanging weight). **Dependent variable:** acceleration of the cart. **Controlled:** total mass of the system (move masses from the cart to the hanger).',
+          'Plot acceleration vs. net force. A straight line through the origin shows a is proportional to F_net. The **slope is 1/m**.',
+        ]},
+        { cue: 'What do the mass trials show?', notes: [
+          'Keep the hanging weight the same and add mass to the cart. Acceleration goes down as mass goes up: a is **inversely proportional** to m.',
+          'Claim-evidence-reasoning: the claim is a = F_net/m, the evidence is the two graphs, and the reasoning links them to Newton\'s second law.',
+        ]},
+      ],
+    },
+  ],
+  memoryTricks: [
+    '**Draw the free-body diagram first.** No diagram, no equation.',
+    '**Constant velocity means F_net = 0** (balanced forces).',
+    '**Third-law pairs: A on B, B on A.** Two objects, same type of force.',
+    '**Mass is in kilograms, weight is in newtons: F_grav = mg.**',
+  ],
+  mnemonicUse: [
+    ['Draw the free-body diagram first', 'Use on every force problem before writing F_net = ma.'],
+    ['Constant velocity means F_net = 0', 'Use when a problem says "constant speed in a straight line" or "at rest."'],
+    ['A on B, B on A', 'Use to name or check an action-reaction pair. If both forces act on the same object, it is not a pair.'],
+    ['Inertia is "laziness": objects keep doing what they are doing', 'Use on first-law explanations (seat belts, tablecloth trick).'],
+  ],
+  summary: 'Forces are interactions between two objects, and only the net force on an object changes its motion. With zero net force an object keeps a constant velocity (first law). With a net force it accelerates in the direction of that force at a = F_net/m (second law). Every force is one half of an equal and opposite pair acting on two different objects (third law). A free-body diagram is the tool that connects a real situation to these laws.',
+  visuals: [
+    { img: 'newt-1.png', caption: 'Book at rest on a table: F_norm up and F_grav down are the same size, so the forces are balanced.', rule: 'F_net = 0, so a = 0' },
+    { img: 'newt-2.png', caption: 'Pushed box with friction: the applied force is larger than friction, so there is a net force to the right.', rule: 'a = F_net/m = (F_app − F_frict)/m' },
+    { img: 'newt-3.png', caption: 'Action-reaction pair: each skater pushes on the other with the same size force in opposite directions.', rule: 'F(A on B) = −F(B on A)' },
+    { img: 'newt-4.png', caption: 'Skydiver at terminal velocity: air resistance has grown to equal weight, so the velocity is constant.', rule: 'F_air = F_grav, so a = 0' },
+  ],
+  noIxl: 'Free-body diagrams, friction, and third-law pair identification have no dedicated IXL Physics skill. Use The Physics Classroom Concept Builders: Newton\'s Laws (Free-Body Diagrams, Recognizing Forces, Balanced vs. Unbalanced Forces).',
+  resources: [
+    ["The Physics Classroom: Newton's Laws tutorial", 'https://www.physicsclassroom.com/class/newtlaws', 'Lessons on each law, free-body diagrams, and friction.'],
+    ['PhET: Forces and Motion: Basics', 'https://phet.colorado.edu/en/simulations/forces-and-motion-basics', 'Tug-of-war net force, friction, and acceleration with live force arrows.'],
+    ['Khan Academy: Forces and Newton\'s laws of motion', 'https://www.khanacademy.org/science/physics/forces-newtons-laws', 'Videos and practice on all three laws, normal force, and friction.'],
+    ['OpenStax High School Physics, Chapter 4', 'https://openstax.org/details/books/physics', 'Free textbook chapter on forces and Newton\'s laws.'],
+    ['IXL Physics section F', 'https://www.ixl.com/science/physics', 'Skill practice. Goal: SmartScore 80+ on F.1 to F.3.'],
+  ],
+  practice: [
+    ['Find the weight of a 45 kg student on Earth.', 'F_grav = 45 × 9.8 = 441 N.'],
+    ['A 1200 kg car accelerates at 2.5 m/s². What net force acts on it?', 'F_net = 3000 N.'],
+    ['Two people push a 50 kg cart, one with 80 N east and one with 30 N west. Friction is negligible. Find the acceleration.', 'F_net = 50 N east; a = 1.0 m/s² east.'],
+    ['A 5.0 kg box is pulled at constant velocity by a 15 N horizontal force. Find the friction force and the coefficient of kinetic friction.', 'f = 15 N; μ = 15 ÷ 49 = 0.31.'],
+    ['A 70 kg person stands on a scale in an elevator accelerating downward at 1.5 m/s². What does the scale read?', 'F_norm = 70 × (9.8 − 1.5) = 581 N.'],
+    ['A 0.15 kg ball is hit with a bat. Name the action-reaction pair and compare the sizes of the two forces.', 'Bat pushes ball; ball pushes bat. The forces are equal in size and opposite in direction.'],
+  ],
+  realWorld: [
+    'Car safety: seat belts and headrests exist because of inertia; the body keeps moving when the car stops.',
+    'Rockets and swimming: both move forward by pushing mass backward (third law).',
+    'Tires and brakes: stopping distance depends on the friction coefficient between rubber and a dry, wet, or icy road.',
+    'Earth science link: faults are locked by static friction; an earthquake happens when stress exceeds it and the plates slip.',
+  ],
+  assessment: [
+    'Quiz: 80% or higher on the Unit 3 interactive quiz.',
+    'Lab (HS-PS2-1): cart and hanging-mass report with acceleration vs. force and acceleration vs. mass graphs and a claim-evidence-reasoning conclusion.',
+    'Skill check: correct free-body diagram for four situations (at rest, constant velocity, accelerating, free fall).',
+    'Unit test: free-body diagrams, three F_net = ma problems (one with friction), and third-law explanations.',
+  ],
+  quiz: [
+    { q: 'A hockey puck slides across frictionless ice at a constant velocity. What is the net force on the puck?',
+      choices: ['A forward force equal to its weight', 'A small forward force that keeps it moving', 'Zero', 'A backward force'], a: 2,
+      why: 'Constant velocity means zero acceleration, and a = F_net/m, so the net force is zero. No force is needed to keep an object moving.',
+      trap: 'The belief that motion requires a force in the direction of motion.', review: 2 },
+    { q: 'A large truck collides head-on with a small car. During the collision, the force of the truck on the car is…',
+      choices: ['greater than the force of the car on the truck', 'less than the force of the car on the truck', 'equal to the force of the car on the truck', 'zero, because the truck keeps moving'], a: 2,
+      why: 'Newton\'s third law: the two forces are always equal in size and opposite in direction. The car is damaged more because the same force gives its smaller mass a larger acceleration.',
+      trap: 'Thinking the bigger or faster object pushes harder.', review: 4 },
+    { q: 'A book rests on a table. Earth pulls down on the book. What is the third-law reaction to that force?',
+      choices: ['The table pushes up on the book', 'The book pulls up on Earth', 'The book pushes down on the table', 'The table pushes down on the floor'], a: 1,
+      why: 'Swap the two objects: "Earth pulls book down" pairs with "book pulls Earth up." The normal force from the table acts on the same object (the book), so it cannot be the reaction.',
+      trap: 'Treating any two equal and opposite forces as an action-reaction pair.', review: 4 },
+    { q: 'A person stands on a scale in an elevator moving upward at a constant speed. Compared with standing still, the scale reads…',
+      choices: ['more', 'less', 'the same', 'zero'], a: 2,
+      why: 'Constant speed means a = 0, so the forces are balanced and F_norm = mg. The scale only reads more or less while the elevator is accelerating.',
+      trap: 'Linking the scale reading to the direction of motion instead of the acceleration.', review: 3 },
+    { q: 'You push a crate across a floor at constant velocity with a horizontal force of 40 N. How large is the friction force on the crate?',
+      choices: ['Less than 40 N', 'Exactly 40 N', 'More than 40 N', 'Zero'], a: 1,
+      why: 'Constant velocity means F_net = 0, so friction must exactly balance the 40 N push.',
+      trap: 'Thinking the push must be larger than friction for the crate to keep moving.', review: 2 },
+    { q: 'An astronaut travels from Earth to the Moon. What happens to her mass and her weight?',
+      choices: ['Both decrease', 'Mass decreases; weight stays the same', 'Mass stays the same; weight decreases', 'Both stay the same'], a: 2,
+      why: 'Mass is the amount of matter and does not depend on location. Weight is mg, and g on the Moon is about one-sixth of Earth\'s.',
+      trap: 'Using "mass" and "weight" as the same thing.', review: 1 },
+    { q: 'A ball is tossed straight up. While it is rising (ignoring air resistance), which forces act on it?',
+      choices: ['Gravity down and the force of the throw up', 'Only the force of the throw up', 'Only gravity down', 'No forces until it starts to fall'], a: 2,
+      why: 'The hand\'s force ends when the ball leaves the hand. Gravity is the only force, and it points down, which is why the ball slows as it rises.',
+      trap: 'Imagining an upward force must exist because the ball is moving upward.', review: 1 },
+    { q: 'The net force on a cart is doubled and the mass of the cart is also doubled. The acceleration…',
+      choices: ['doubles', 'is four times as large', 'is half as large', 'stays the same'], a: 3,
+      why: 'a = F_net/m. Doubling both gives (2F)/(2m) = F/m, so the acceleration is unchanged.',
+      trap: 'Tracking only one of the two changes.', review: 3 },
+  ],
+};

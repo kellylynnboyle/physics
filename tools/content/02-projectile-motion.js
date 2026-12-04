@@ -1,0 +1,193 @@
+module.exports = {
+  id: 'projectile',
+  dir: '02-projectile-motion',
+  num: 2,
+  title: 'Projectile Motion',
+  subtitle: 'Physics | Semester 1, Unit 2 | Vector components, horizontal launches, angled launches',
+  weeks: 'Weeks 5–7',
+  essentialQuestion: 'Why does a launched object follow a curved path, and how can we predict where it will land?',
+  ngss: [
+    ['HS-PS2-1', 'Foundation: a projectile is an object with one force on it (gravity), so its acceleration is g downward.'],
+    ['SEP 2 / SEP 5', 'Developing and using models; using mathematics (splitting motion into independent x and y parts).'],
+    ['CCSS Math HSN-VM.A.3, HSG-SRT.C.8', 'Solve problems with velocity vectors; use trigonometric ratios in applied problems.'],
+  ],
+  targets: [
+    'I can split a velocity into horizontal and vertical components with sine and cosine.',
+    'I can explain why horizontal and vertical motion are independent.',
+    'I can solve horizontal-launch problems for time, range, and impact velocity.',
+    'I can solve angled-launch problems on level ground for time, maximum height, and range.',
+    'I can describe the velocity and acceleration at every point on the path.',
+  ],
+  keyConcepts: [
+    ['Projectile', 'An object moving through the air with gravity as the only force acting on it. Its path is a parabola.'],
+    ['Components', 'vx = v cos θ (horizontal) and vy = v sin θ (vertical), with θ measured from the horizontal.'],
+    ['Independence of motion', 'Horizontal motion has no acceleration; vertical motion has a = 9.8 m/s² downward. Each ignores the other.'],
+    ['Time of flight', 'Set by the vertical motion only. It is the one quantity shared by the x and y columns.'],
+    ['Range', 'Horizontal distance traveled: Δx = vx × t.'],
+    ['Maximum height', 'Reached when vy = 0. The horizontal velocity is unchanged there.'],
+  ],
+  sections: [
+    {
+      title: '1. Vectors and Components',
+      ixl: [['Physics C.2', 'Decompose and compose two-dimensional vectors'], ['Physics C.3', 'Add and subtract two-dimensional vectors: component form'], ['Precalculus Y.1', 'Find the magnitude of a vector'], ['Precalculus Y.3', 'Find the direction angle of a vector'], ['Precalculus Y.4', 'Find the component form of a vector from its magnitude and direction angle']],
+      rows: [
+        { cue: 'How do you split a velocity into horizontal and vertical components?', notes: [
+          'With θ measured from the horizontal: **vx = v cos θ** and **vy = v sin θ**.',
+          'Worked example: 20 m/s at 30° above horizontal. vx = 20 cos 30° = **17.3 m/s**. vy = 20 sin 30° = **10.0 m/s**.',
+          'Sense check: (17.3)² + (10.0)² = 400, and √400 = 20 m/s.',
+        ]},
+        { cue: 'How do you rebuild the speed and angle from the components?', notes: [
+          '**Speed: v = √(vx² + vy²)** (Pythagorean theorem). **Angle: θ = tan⁻¹(vy/vx).**',
+        ]},
+      ],
+    },
+    {
+      title: '2. What Makes a Projectile',
+      ixl: [['Physics E.1', 'Solve projectile motion problems given components of velocity']],
+      rows: [
+        { cue: 'What forces act on a projectile after it is launched?', notes: [
+          '**Only gravity** (ignoring air resistance). The push from the hand or launcher ends when contact ends. Nothing pushes the projectile forward during the flight.',
+        ]},
+        { cue: 'What is true about the horizontal motion and the vertical motion of a projectile?', notes: [
+          '**Horizontal:** no force, so a = 0 and **vx stays constant**. Use Δx = vx·t.',
+          '**Vertical:** gravity, so **a = 9.8 m/s² downward**. Use the kinematic equations with vy.',
+          'The two motions are **independent**. The only thing they share is the **time**.',
+        ]},
+        { cue: 'A ball is dropped and another is launched horizontally from the same height at the same instant. Which lands first?', notes: [
+          '**They land at the same time.** Both start with vy = 0 and fall the same height with the same acceleration. Horizontal speed does not change how long the fall takes.',
+        ]},
+      ],
+    },
+    {
+      title: '3. Horizontal Launch',
+      ixl: [['Physics E.1', 'Solve projectile motion problems given components of velocity']],
+      rows: [
+        { cue: 'What are the starting values for a horizontal launch?', notes: [
+          '**vx = launch speed** and **vy₀ = 0**. Make an x column and a y column and put each given in the right column.',
+        ]},
+        { cue: 'A ball leaves a 20 m high cliff horizontally at 15 m/s. How long is it in the air, and how far from the base does it land?', notes: [
+          'y column: Δy = 20 m, vy₀ = 0, a = 9.8 m/s². Use Δy = ½at², so t = √(2 × 20 ÷ 9.8) = √4.08 = **2.02 s**.',
+          'x column: Δx = vx·t = 15 × 2.02 = **30.3 m**.',
+        ]},
+        { cue: 'How fast is that ball moving when it lands?', notes: [
+          'vx is still 15 m/s. vy = at = 9.8 × 2.02 = 19.8 m/s downward.',
+          'Speed = √(15² + 19.8²) = √617 = **24.8 m/s**, at tan⁻¹(19.8/15) = 53° below horizontal.',
+        ]},
+      ],
+    },
+    {
+      title: '4. Launch at an Angle',
+      ixl: [['Physics E.2', 'Solve projectile motion problems given magnitude and direction of velocity']],
+      rows: [
+        { cue: 'A ball is kicked at 20 m/s, 30° above level ground. Find the time in the air, maximum height, and range.', notes: [
+          'Components: vx = 17.3 m/s, vy₀ = 10.0 m/s.',
+          'Time up: vy = 0 at the top, so t_up = 10.0 ÷ 9.8 = 1.02 s. **Total time = 2.04 s** (up and down take equal time on level ground).',
+          'Maximum height: Δy = vy₀² ÷ (2g) = 100 ÷ 19.6 = **5.10 m**.',
+          'Range: Δx = vx·t = 17.3 × 2.04 = **35.3 m**.',
+        ]},
+        { cue: 'What are the velocity and acceleration at the top of the path?', notes: [
+          'Velocity is **not zero**. vy = 0, but vx is unchanged, so the ball moves horizontally at 17.3 m/s.',
+          'Acceleration is still **9.8 m/s² downward**, the same as everywhere else on the path.',
+        ]},
+        { cue: 'Which launch angle gives the greatest range on level ground?', notes: [
+          '**45°** (ignoring air resistance). Angles that add to 90°, such as 30° and 60°, give the **same range**. The steeper one goes higher and stays in the air longer.',
+        ]},
+      ],
+    },
+    {
+      title: '5. Labs and Measurement',
+      ixl: [['Physics A.2', 'Identify independent and dependent variables'], ['Physics B.4', 'Calculations with significant figures']],
+      rows: [
+        { cue: 'In the "hit the target" lab, how do you predict where a marble rolling off a table will land?', notes: [
+          'Measure the marble\'s speed on the table (distance ÷ time over a marked length). That is vx.',
+          'Measure the table height and find the fall time with **t = √(2Δy/g)**. Predict the landing spot with **Δx = vx·t**, then place the target and test it.',
+        ]},
+        { cue: 'In the launch-angle investigation, what are the variables?', notes: [
+          '**Independent variable:** launch angle. **Dependent variable:** range. **Controlled:** launch speed and launch height.',
+          'Plot range vs. angle. The peak should be near 45°, and pairs such as 30° and 60° should match.',
+        ]},
+      ],
+    },
+  ],
+  memoryTricks: [
+    '**SOH CAH TOA:** vy = v sin θ (opposite), vx = v cos θ (adjacent), with θ from the horizontal.',
+    '**Two columns, one time:** an x column and a y column that share only t.',
+    '**Horizontal is constant, vertical is free fall.**',
+    '**Top of the path: vy = 0, not v = 0.**',
+  ],
+  mnemonicUse: [
+    ['SOH CAH TOA', 'Use to find components from a speed and angle, and to rebuild the angle with tan⁻¹.'],
+    ['Two columns, one time (x | y table)', 'Use to set up every projectile problem before choosing an equation.'],
+    ['Horizontal is constant, vertical is free fall', 'Use when a question asks what changes during the flight.'],
+    ['Complementary angles give the same range', 'Use on conceptual range questions (30° and 60°, 20° and 70°).'],
+  ],
+  summary: 'A projectile has only gravity acting on it, so its horizontal velocity never changes while its vertical velocity changes by 9.8 m/s every second. Treating the two directions separately, linked only by time, turns one hard curved-path problem into two easy straight-line problems. Time of flight comes from the vertical motion, range comes from the horizontal motion, and the velocity at any point is found by recombining the two components.',
+  visuals: [
+    { img: 'proj-1.png', caption: 'Velocity components: the launch velocity is the hypotenuse; vx and vy are the legs.', rule: 'vx = v cos θ,  vy = v sin θ' },
+    { img: 'proj-2.png', caption: 'Along the path, vx stays the same length while vy shrinks to zero at the top and grows downward after.', rule: 'ax = 0,  ay = 9.8 m/s² down' },
+    { img: 'proj-3.png', caption: 'A dropped ball and a horizontally launched ball fall together and land at the same time.', rule: 't = √(2Δy/g)' },
+    { img: 'proj-4.png', caption: 'Same launch speed at 30°, 45°, and 60°: 45° goes farthest, and 30° and 60° land at the same spot.', rule: 'max range at 45°' },
+  ],
+  noIxl: 'Conceptual questions (independence of motion, velocity at the top, range vs. angle) have no dedicated IXL Physics skill. Use The Physics Classroom Concept Builders: Vectors and Projectiles.',
+  resources: [
+    ['The Physics Classroom: Vectors and Projectiles tutorial', 'https://www.physicsclassroom.com/class/vectors', 'Lessons on components, independence of motion, and both launch types.'],
+    ['PhET: Projectile Motion', 'https://phet.colorado.edu/en/simulations/projectile-motion', 'Change angle, speed, and height; turn velocity vectors on to watch vx and vy.'],
+    ['The Physics Classroom Concept Builders: Vectors and Projectiles', 'https://www.physicsclassroom.com/Concept-Builders/Vectors-and-Projectiles', 'Short interactive question sets on components, independence of motion, and launch angle.'],
+    ['OpenStax High School Physics, Chapter 5', 'https://openstax.org/details/books/physics', 'Free textbook chapter on motion in two dimensions.'],
+    ['IXL Physics section E and Precalculus section Y', 'https://www.ixl.com/science/physics', 'Skill practice. Goal: SmartScore 80+ on E.1 and E.2.'],
+  ],
+  practice: [
+    ['Find the components of a 25 m/s velocity at 37° above the horizontal.', 'vx = 20.0 m/s; vy = 15.0 m/s.'],
+    ['A marble rolls off a 1.2 m high table at 2.0 m/s. How far from the table does it land?', 't = √(2 × 1.2 ÷ 9.8) = 0.495 s; Δx = 0.99 m.'],
+    ['A package is released from a plane flying level at 50 m/s, 490 m above the ground. How long does it fall and how far forward does it travel?', 't = 10 s; Δx = 500 m.'],
+    ['A soccer ball is kicked at 18 m/s at 40°. Find the time in the air and the range on level ground.', 'vy₀ = 11.6 m/s, vx = 13.8 m/s; t = 2.36 s; range = 32.6 m.'],
+    ['For the soccer ball above, find the maximum height and the speed at the top.', 'Height = (11.6)² ÷ 19.6 = 6.8 m; speed at top = 13.8 m/s.'],
+    ['Two balls are launched at 22 m/s, one at 25° and one at 65°. Compare their ranges and times in the air.', 'Same range (38 m); the 65° ball is in the air longer (4.1 s vs. 1.9 s).'],
+  ],
+  realWorld: [
+    'Sports: basketball free throws, soccer goal kicks, and why long jumpers take off below 45° (they cannot keep full speed at steeper angles).',
+    'Engineering: water-fountain and fire-hose arcs, and aiming supply drops from aircraft.',
+    'Safety: a car that leaves a cliff or ramp is a projectile; accident investigators use fall height and landing distance to work back to its speed.',
+    'Earth science link: volcanic "bombs" follow projectile paths, and their landing distance is used to estimate eruption speed.',
+  ],
+  assessment: [
+    'Quiz: 80% or higher on the Unit 2 interactive quiz.',
+    'Lab: "hit the target" prediction within 10% of the measured landing spot, with the calculation shown.',
+    'Problem set: at least 5 of 6 practice problems correct with an x | y table for each.',
+    'Unit test: one component problem, one horizontal launch, one angled launch, and three conceptual questions.',
+  ],
+  quiz: [
+    { q: 'A bullet is fired horizontally from a rifle at the same instant an identical bullet is dropped from the same height. Ignoring air resistance, which hits level ground first?',
+      choices: ['The dropped bullet', 'The fired bullet', 'They hit at the same time', 'It depends on the speed of the fired bullet'], a: 2,
+      why: 'Both start with zero vertical velocity and fall the same height with the same acceleration. Horizontal speed has no effect on fall time.',
+      trap: 'Thinking forward speed "holds the object up" or that the faster bullet has farther to go so takes longer.', review: 2 },
+    { q: 'A ball is kicked at an angle. At the very top of its path, its velocity is…',
+      choices: ['zero', 'horizontal and equal to vx', 'straight down', 'equal to its launch velocity'], a: 1,
+      why: 'Only the vertical part of the velocity reaches zero. The horizontal part never changes, so the ball is still moving sideways at vx.',
+      trap: 'Carrying over "velocity is zero at the top" from a straight-up throw.', review: 4 },
+    { q: 'For the same kicked ball, what is its acceleration at the top of the path?',
+      choices: ['Zero', '9.8 m/s² downward', '9.8 m/s² upward', '9.8 m/s² along the direction of motion'], a: 1,
+      why: 'Gravity is the only force for the whole flight, so the acceleration is 9.8 m/s² downward at every point, including the top.',
+      trap: 'Assuming acceleration is zero wherever the object "pauses" vertically.', review: 4 },
+    { q: 'A ball rolls off a 4.9 m high ledge at 3.0 m/s. How far from the base of the ledge does it land? (g = 9.8 m/s²)',
+      choices: ['1.5 m', '3.0 m', '4.9 m', '14.7 m'], a: 1,
+      why: 'Fall time comes from the height: t = √(2 × 4.9 ÷ 9.8) = 1.0 s. Range = vx × t = 3.0 × 1.0 = 3.0 m.',
+      trap: 'Using the horizontal speed in the vertical equation, or mixing x and y numbers in one equation.', review: 3 },
+    { q: 'Two balls are launched at the same speed, one at 30° and one at 60°, over level ground. Which is true?',
+      choices: ['The 60° ball lands farther away', 'The 30° ball lands farther away', 'They land the same distance away, and the 60° ball is in the air longer', 'They land the same distance away after the same time'], a: 2,
+      why: 'Angles that add to 90° give equal ranges. The 60° ball has more vertical velocity, so it goes higher and stays up longer, but its smaller horizontal velocity cancels that out.',
+      trap: 'Believing a higher arc always means a longer (or shorter) range.', review: 4 },
+    { q: 'A ball is launched horizontally from a table. If the launch speed is doubled, what happens to the time in the air and the landing distance?',
+      choices: ['Both double', 'Time is the same; distance doubles', 'Time doubles; distance is the same', 'Time is halved; distance is the same'], a: 1,
+      why: 'Time depends only on the height of the table, which did not change. Distance = vx × t, so doubling vx doubles the distance.',
+      trap: 'Thinking a faster launch keeps the ball in the air longer.', review: 3 },
+    { q: 'A plane flying level at constant velocity releases a package. Ignoring air resistance, where is the package when it hits the ground?',
+      choices: ['Far behind the plane', 'Directly below the plane', 'Directly below the point where it was released', 'Ahead of the plane'], a: 1,
+      why: 'The package keeps the plane\'s horizontal velocity because no horizontal force acts on it. It moves forward as fast as the plane while it falls, so it stays directly underneath.',
+      trap: 'Thinking the package loses its forward motion once released and drops straight down or falls behind.', review: 2 },
+    { q: 'After a baseball leaves the pitcher\'s hand, which forces act on it? (Ignore air resistance.)',
+      choices: ['Gravity and the force of the throw', 'Only the force of the throw', 'Only gravity', 'Gravity and a forward force that slowly runs out'], a: 2,
+      why: 'A force needs contact or a field. Once the ball leaves the hand, the hand\'s force is gone. Gravity is the only force, and the ball keeps moving forward because of inertia.',
+      trap: 'The idea that a moving object carries a "force of motion" with it.', review: 2 },
+  ],
+};

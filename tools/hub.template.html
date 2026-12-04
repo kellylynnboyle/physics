@@ -1,0 +1,280 @@
+<title>Physics Semester 1 Hub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column (max 60rem) under a sticky unit bar; each unit has three views (Overview, Cornell notes, Quiz). */
+:root {
+  --paper: #f3f6fb; --surface: #ffffff; --ink: #14213a; --muted: #55637c; --line: #d3dbe8;
+  --accent: #2447b3; --accent-ink: #ffffff; --cue: #e8eefa; --plate: #ffffff;
+  --good: #1b7448; --good-bg: #e3f4ea; --bad: #b0352a; --bad-bg: #fbe9e6; --warn-bg: #fff4d6; --warn-ink: #6b4e00;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0e1521; --surface: #172030; --ink: #e7ecf5; --muted: #9ba9bf; --line: #2a364a;
+  --accent: #93b2ff; --accent-ink: #0e1521; --cue: #1c2940; --plate: #f4f6fa;
+  --good: #63cb97; --good-bg: #12301f; --bad: #f29186; --bad-bg: #3a1a17; --warn-bg: #3a2f10; --warn-ink: #f0d58a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0e1521; --surface: #172030; --ink: #e7ecf5; --muted: #9ba9bf; --line: #2a364a;
+  --accent: #93b2ff; --accent-ink: #0e1521; --cue: #1c2940; --plate: #f4f6fa;
+  --good: #63cb97; --good-bg: #12301f; --bad: #f29186; --bad-bg: #3a1a17; --warn-bg: #3a2f10; --warn-ink: #f0d58a;
+  color-scheme: dark }
+*, *::before, *::after { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface) }
+.wrap { max-width: 60rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0 }
+h1 { font-size: 1.75rem; font-weight: 700 } h2 { font-size: 1.3rem; font-weight: 700 } h3 { font-size: 1.05rem; font-weight: 700 }
+p { margin: 0 } a { color: var(--accent) } strong { font-weight: 600 }
+.eyebrow { font: 600 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.mono { font-family: var(--mono); font-size: .9em }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+
+.masthead { background: var(--surface); border-bottom: 1px solid var(--line) }
+.masthead .wrap { padding-block: 1.25rem 1rem; display: grid; gap: .35rem }
+.masthead p { color: var(--muted); max-width: 65ch }
+.unitbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+.unitbar .wrap { display: flex; gap: .25rem; overflow-x: auto; padding-block: .5rem }
+.unitbar a { flex: none; text-decoration: none; color: var(--muted); font: 600 .9rem/1 var(--body); padding: .6rem .75rem; border-radius: 6px; white-space: nowrap }
+.unitbar a .n { font-family: var(--mono); margin-right: .4em; opacity: .7 }
+.unitbar a[aria-current="page"] { background: var(--accent); color: var(--accent-ink) }
+main.wrap { padding-block: 1.5rem 4rem; display: grid; gap: 1.75rem }
+main > * { min-width: 0 }
+section { display: grid; gap: .75rem; min-width: 0 }
+.lede { color: var(--muted); max-width: 65ch }
+.question { font: 500 1.15rem/1.4 var(--display); border-left: 3px solid var(--accent); padding-left: .9rem; max-width: 60ch }
+.views { display: flex; gap: .5rem; flex-wrap: wrap }
+.views a { text-decoration: none; font-weight: 600; font-size: .92rem; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface) }
+.views a[aria-current="page"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem }
+ul.dots { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; max-width: 70ch }
+.check { display: grid; grid-template-columns: auto 1fr; gap: .65rem; align-items: start; cursor: pointer }
+.check input { width: 1.15rem; height: 1.15rem; margin-top: .22rem; accent-color: var(--accent) }
+dl.concepts { margin: 0; display: grid; gap: .6rem }
+dl.concepts div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: .25rem 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line) }
+dl.concepts dt { font-weight: 600 } dl.concepts dd { margin: 0 }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--surface) }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border: 1px solid var(--line) }
+th { font: 600 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--cue) }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap }
+details { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: .7rem .9rem }
+details summary { cursor: pointer; font-weight: 500 }
+details p { margin-top: .5rem; font-family: var(--mono); font-size: .9rem; color: var(--good) }
+.btn { font: 600 .95rem/1 var(--body); padding: .75rem 1.1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer }
+.btn.ghost { background: transparent; color: var(--accent) }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center }
+
+/* Cornell notes */
+.cornell { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface) }
+.cornell h3 { padding: .7rem .9rem; background: var(--cue); border-bottom: 1px solid var(--line) }
+.cornell .pair { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); border-bottom: 1px solid var(--line) }
+.cornell .cue { background: var(--cue); padding: .8rem .9rem; font-weight: 600; border: 0; text-align: left; font: 600 .95rem/1.45 var(--body); color: var(--ink); cursor: pointer }
+.cornell .notes { padding: .8rem .9rem; min-width: 0 }
+.cornell .notes ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem }
+.cornell .ixl { padding: .6rem .9rem; font-size: .88rem; color: var(--muted) }
+.cornell .ixl b { font-family: var(--mono); font-weight: 600; color: var(--ink) }
+.selftest .pair:not(.open) .notes > * { visibility: hidden }
+.selftest .pair:not(.open) .notes { background: repeating-linear-gradient(135deg, transparent 0 10px, var(--cue) 10px 11px) }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem }
+figure { margin: 0; display: grid; gap: .5rem; align-content: start }
+figure img { background: var(--plate); border: 1px solid var(--line); border-radius: 6px; width: 100%; height: auto }
+figcaption { font-size: .9rem } figcaption .mono { display: block; margin-top: .2rem; color: var(--accent); font-weight: 600 }
+.note { background: var(--warn-bg); color: var(--warn-ink); padding: .8rem 1rem; border-radius: 6px; max-width: 75ch }
+
+/* Quiz */
+.quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; display: grid; gap: 1rem }
+.dots-row { display: flex; gap: .35rem; flex-wrap: wrap }
+.dots-row i { width: 1.6rem; height: .4rem; border-radius: 2px; background: var(--line) }
+.dots-row i.ok { background: var(--good) } .dots-row i.no { background: var(--bad) } .dots-row i.now { background: var(--accent) }
+.quiz .q { font: 500 1.12rem/1.45 var(--display); max-width: 62ch }
+.choices { display: grid; gap: .5rem }
+.choices button { text-align: left; font: 400 1rem/1.4 var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .8rem .9rem; cursor: pointer; display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem }
+.choices button b { font-family: var(--mono); color: var(--muted) }
+.choices button:hover:not(:disabled) { border-color: var(--accent) }
+.choices button:disabled { cursor: default }
+.choices button.right { background: var(--good-bg); border-color: var(--good) }
+.choices button.wrong { background: var(--bad-bg); border-color: var(--bad) }
+.feedback { display: grid; gap: .6rem; border-top: 1px solid var(--line); padding-top: 1rem }
+.verdict { font: 700 1rem/1 var(--display) } .verdict.ok { color: var(--good) } .verdict.no { color: var(--bad) }
+.trap { background: var(--warn-bg); color: var(--warn-ink); padding: .7rem .9rem; border-radius: 6px; font-size: .93rem }
+.score { font: 700 2.4rem/1 var(--display); font-variant-numeric: tabular-nums }
+.pill { display: inline-block; font: 600 .75rem/1 var(--mono); padding: .3rem .5rem; border-radius: 4px; background: var(--cue); color: var(--ink) }
+.pill.ok { background: var(--good-bg); color: var(--good) } .pill.no { background: var(--bad-bg); color: var(--bad) }
+@media (max-width: 40rem) {
+  dl.concepts div, .cornell .pair { grid-template-columns: minmax(0, 1fr) }
+  h1 { font-size: 1.45rem }
+}
+@media (prefers-reduced-motion: no-preference) { .choices button { transition: border-color .15s } }
+</style>
+
+<header class="masthead"><div class="wrap">
+  <span class="eyebrow">Grade 11 Physics · Semester 1 · CA NGSS</span>
+  <h1>Physics Semester 1 Hub</h1>
+  <p>Learning goals, Cornell notes, and most-missed-question quizzes for the five mechanics units.</p>
+</div></header>
+<nav class="unitbar" aria-label="Units"><div class="wrap" id="unitbar"></div></nav>
+<main class="wrap" id="app"></main>
+
+<script>
+const DATA = /*DATA*/null;
+const KEY = 'physics-hub-v1';
+let state = { checks: {}, best: {} };
+try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+const app = document.getElementById('app');
+const PASS = 0.8;
+let quiz = null; // { unit, i, picks: [] }
+
+function checkbox(id, label) {
+  return `<label class="check"><input type="checkbox" id="${id}" data-check="${id}" ${state.checks[id] ? 'checked' : ''}><span>${rich(label)}</span></label>`;
+}
+function unitProgress(u) {
+  const done = u.targets.filter((_, i) => state.checks[`${u.id}-t${i}`]).length;
+  const best = state.best[u.id];
+  return { done, total: u.targets.length, best, passed: best != null && best / u.quiz.length >= PASS };
+}
+
+function renderBar(current) {
+  document.getElementById('unitbar').innerHTML =
+    `<a href="#course" ${current === 'course' ? 'aria-current="page"' : ''}>Course</a>` +
+    DATA.units.map((u) => `<a href="#${u.id}" ${current === u.id ? 'aria-current="page"' : ''}><span class="n">${u.num}</span>${esc(u.title)}</a>`).join('');
+}
+
+function viewCourse() {
+  const rows = DATA.units.map((u) => {
+    const p = unitProgress(u);
+    return `<tr><td class="num">${u.num}</td><td><a href="#${u.id}"><strong>${esc(u.title)}</strong></a><br><span class="mono">${esc(u.weeks)}</span></td>
+      <td>${u.ngss.map((n) => esc(n[0])).join('<br>')}</td>
+      <td class="num">${p.done}/${p.total}</td>
+      <td>${p.best == null ? '<span class="pill">not taken</span>' : `<span class="pill ${p.passed ? 'ok' : 'no'}">${p.best}/${u.quiz.length}</span>`}</td></tr>`;
+  }).join('');
+  app.innerHTML = `
+  <section><h2>Course checklist</h2>
+    <p class="lede">Work through each unit in order. A unit is complete when every learning target is checked off and the quiz score is 80% or higher. Progress on this page is saved in this browser only.</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Unit</th><th>Standards</th><th>Targets</th><th>Best quiz</th></tr></thead><tbody>${rows}</tbody></table></div>
+  </section>
+  <section><h2>How each unit works</h2>
+    <ol class="dots" style="list-style:decimal">${DATA.cycle.map((s) => `<li>${rich(s)}</li>`).join('')}</ol>
+  </section>
+  <section><h2>Proficiency scale</h2>
+    <p class="lede">Every learning target is scored on this 4-point scale. A score of 3 meets the standard.</p>
+    <div class="scroll"><table><thead><tr><th>Score</th><th>Level</th><th>What it looks like</th></tr></thead><tbody>
+    ${DATA.scale.map((s) => `<tr><td class="num">${s[0]}</td><td><strong>${esc(s[1])}</strong></td><td>${esc(s[2])}</td></tr>`).join('')}</tbody></table></div>
+  </section>
+  <section><h2>Semester grade evidence</h2>
+    <div class="scroll"><table><thead><tr><th>Evidence</th><th>Weight</th><th>Mastery mark</th></tr></thead><tbody>
+    ${DATA.evidence.map((s) => `<tr><td><strong>${esc(s[0])}</strong></td><td class="num">${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note">The weights are a suggested starting point. Instructors should replace them with the school's grading policy.</p>
+  </section>`;
+}
+
+function unitHead(u, view) {
+  const tabs = [['', 'Overview'], ['-notes', 'Cornell notes'], ['-quiz', 'Quiz']];
+  return `<section><span class="eyebrow">Unit ${u.num} · ${esc(u.weeks)}</span><h2>${esc(u.title)}</h2>
+    <p class="question">${esc(u.essentialQuestion)}</p>
+    <div class="views">${tabs.map(([s, l]) => `<a href="#${u.id}${s}" ${view === s ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</div></section>`;
+}
+
+function viewOverview(u) {
+  app.innerHTML = unitHead(u, '') + `
+  <section><h3>Learning targets</h3><p class="lede">Check a target when you can do it without notes.</p>
+    <ul class="plain">${u.targets.map((t, i) => `<li>${checkbox(`${u.id}-t${i}`, t)}</li>`).join('')}</ul></section>
+  <section><h3>Key concepts</h3><dl class="concepts">${u.keyConcepts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>
+  <section><h3>Standards (CA NGSS)</h3><div class="scroll"><table><tbody>${u.ngss.map(([c, d]) => `<tr><td class="num"><strong>${esc(c)}</strong></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section><h3>Learning resources</h3><ul class="dots">${u.resources.map(([n, url, why]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(n)}</a>. ${esc(why)}</li>`).join('')}</ul></section>
+  <section><h3>Practice problems</h3><p class="lede">Solve on paper first, then open the answer. Use g = 9.8 m/s².</p>
+    ${u.practice.map(([q, a], i) => `<details><summary><span class="mono">${i + 1}.</span> ${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
+  <section><h3>Real-world applications</h3><ul class="dots">${u.realWorld.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>
+  <section><h3>How this unit is assessed</h3><ul class="plain">${u.assessment.map((a, i) => `<li>${checkbox(`${u.id}-a${i}`, a)}</li>`).join('')}</ul></section>`;
+}
+
+function viewNotes(u) {
+  const ixl = new Map();
+  u.sections.forEach((s) => s.ixl.forEach(([c, n]) => ixl.set(c, n)));
+  app.innerHTML = unitHead(u, '-notes') + `
+  <section><div class="row"><button class="btn ghost" id="selftest" type="button" aria-pressed="false">Self-test: hide the notes</button>
+    <span class="lede">In self-test mode, answer each cue aloud, then select it to check.</span></div>
+    <div id="cornell" style="display:grid;gap:1rem">${u.sections.map((s) => `<div class="cornell"><h3>${esc(s.title)}</h3>
+      ${s.rows.map((r) => `<div class="pair"><button type="button" class="cue">${esc(r.cue)}</button><div class="notes"><ul>${r.notes.map((n) => `<li>${rich(n)}</li>`).join('')}</ul></div></div>`).join('')}
+      <div class="ixl">IXL practice (goal: SmartScore 80+): ${s.ixl.map(([c, n]) => `<b>${esc(c)}</b> ${esc(n)}`).join(' · ')}</div></div>`).join('')}</div></section>
+  <section><h3>Visual memory aids</h3><p class="lede">Redraw each diagram from memory, with its labels and rule.</p>
+    <div class="figs">${u.visuals.map((v) => `<figure><img src="img/${v.img}" alt="${esc(v.caption)}" loading="lazy"><figcaption>${esc(v.caption)}<span class="mono">${esc(v.rule)}</span></figcaption></figure>`).join('')}</div></section>
+  <section><h3>Memory tricks</h3><ul class="dots">${u.mnemonicUse.map(([m, use]) => `<li><strong>${esc(m.replace(/\.$/, ''))}.</strong> ${esc(use)}</li>`).join('')}</ul></section>
+  <section><h3>Summary</h3><p style="max-width:70ch">${esc(u.summary)}</p></section>
+  <section><h3>IXL practice plan</h3><ul class="plain">${[...ixl].map(([c, n], i) => `<li>${checkbox(`${u.id}-x${i}`, `**${c}** ${n}`)}</li>`).join('')}</ul>
+    <p class="note">${esc(u.noIxl)}</p></section>`;
+}
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function viewQuiz(u) {
+  if (!quiz || quiz.unit !== u.id) quiz = { unit: u.id, i: 0, picks: [], order: u.quiz.map((q) => shuffle(q.choices.map((_, k) => k))) };
+  const n = u.quiz.length;
+  const dots = u.quiz.map((q, k) => `<i class="${quiz.picks[k] == null ? (k === quiz.i ? 'now' : '') : quiz.picks[k] === q.a ? 'ok' : 'no'}"></i>`).join('');
+  let body;
+  if (quiz.i >= n) {
+    const right = u.quiz.filter((q, k) => quiz.picks[k] === q.a).length;
+    const missed = u.quiz.map((q, k) => ({ q, k })).filter(({ q, k }) => quiz.picks[k] !== q.a);
+    const pass = right / n >= PASS;
+    body = `<div class="row"><span class="score">${right}/${n}</span><span class="pill ${pass ? 'ok' : 'no'}">${pass ? 'Mastery reached (80%+)' : 'Below 80%: review and retake'}</span></div>
+      ${missed.length ? `<h3>Review before you retake</h3><ul class="dots">${missed.map(({ q, k }) => `<li><strong>Question ${k + 1}.</strong> ${esc(q.why)} <a href="#${u.id}-notes">Notes section ${q.review}: ${esc(u.sections[q.review - 1].title.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ul>` : '<p>Every question correct. Check off the quiz line in the unit overview.</p>'}
+      <div class="row"><button class="btn" type="button" data-act="restart">Retake the quiz</button><a class="btn ghost" href="#${u.id}-notes" style="text-decoration:none">Open the Cornell notes</a></div>`;
+  } else {
+    const q = u.quiz[quiz.i], pick = quiz.picks[quiz.i], done = pick != null;
+    body = `<span class="eyebrow">Question ${quiz.i + 1} of ${n}</span><p class="q">${esc(q.q)}</p>
+      <div class="choices">${quiz.order[quiz.i].map((k, pos) => `<button type="button" data-pick="${k}" ${done ? 'disabled' : ''} class="${done && k === q.a ? 'right' : done && k === pick ? 'wrong' : ''}"><b>${'ABCD'[pos]}</b><span>${esc(q.choices[k])}</span></button>`).join('')}</div>
+      ${done ? `<div class="feedback"><span class="verdict ${pick === q.a ? 'ok' : 'no'}">${pick === q.a ? 'Correct' : `Not quite. The answer is ${'ABCD'[quiz.order[quiz.i].indexOf(q.a)]}.`}</span>
+        <p style="max-width:68ch">${esc(q.why)}</p><p class="trap"><strong>Why this one gets missed:</strong> ${esc(q.trap)}</p>
+        <div class="row"><button class="btn" type="button" data-act="next">${quiz.i + 1 === n ? 'See my score' : 'Next question'}</button></div></div>` : ''}`;
+  }
+  app.innerHTML = unitHead(u, '-quiz') + `<section><p class="lede">These ${n} questions target the ideas students miss most often in this unit. Mastery is ${Math.ceil(n * PASS)} of ${n} or better.${state.best[u.id] != null ? ` Your best so far: ${state.best[u.id]}/${n}.` : ''}</p>
+    <div class="quiz"><div class="dots-row" aria-hidden="true">${dots}</div>${body}</div></section>`;
+}
+
+function route(keepScroll) {
+  const h = (location.hash || '#course').slice(1);
+  const m = h.match(/^([a-z]+)(-notes|-quiz)?$/);
+  const u = m && DATA.units.find((x) => x.id === m[1]);
+  renderBar(u ? u.id : 'course');
+  if (!u) viewCourse();
+  else if (m[2] === '-notes') viewNotes(u);
+  else if (m[2] === '-quiz') viewQuiz(u);
+  else viewOverview(u);
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+app.addEventListener('change', (e) => {
+  const id = e.target.dataset && e.target.dataset.check;
+  if (!id) return;
+  if (e.target.checked) state.checks[id] = true; else delete state.checks[id];
+  save();
+});
+app.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.id === 'selftest') {
+    const c = document.getElementById('cornell'); const on = c.classList.toggle('selftest');
+    c.querySelectorAll('.pair').forEach((p) => p.classList.remove('open'));
+    t.setAttribute('aria-pressed', on); t.textContent = on ? 'Show all notes' : 'Self-test: hide the notes';
+  } else if (t.classList.contains('cue')) {
+    t.parentElement.classList.toggle('open');
+  } else if (t.dataset.pick != null && quiz) {
+    quiz.picks[quiz.i] = +t.dataset.pick; route(true);
+  } else if (t.dataset.act === 'next' && quiz) {
+    quiz.i++;
+    const u = DATA.units.find((x) => x.id === quiz.unit);
+    if (quiz.i >= u.quiz.length) {
+      const right = u.quiz.filter((q, k) => quiz.picks[k] === q.a).length;
+      if (state.best[u.id] == null || right > state.best[u.id]) { state.best[u.id] = right; save(); }
+    }
+    route(true);
+  } else if (t.dataset.act === 'restart') { quiz = null; route(true); }
+});
+window.addEventListener('hashchange', () => route(false));
+route(true);
+</script>
