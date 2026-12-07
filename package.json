@@ -1,0 +1,7 @@
+{
+  "name": "physics-learning-project",
+  "private": true,
+  "description": "11th grade physics, semester 1: unit guides, Cornell notes, and quizzes",
+  "scripts": { "build": "python3 tools/diagrams.py && node tools/build.js" },
+  "dependencies": { "docx": "^9.5.0" }
+}

@@ -1,0 +1,170 @@
+<title>Physics Missed-Question Quizzes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centered column; a unit list that opens into a one-question-at-a-time quiz, then a review sheet. */
+:root {
+  --bg: #F3F6FA; --surface: #FFFFFF; --ink: #16233B; --muted: #56647C; --line: #D5DCE8;
+  --accent: #0B5F8A; --accent-ink: #FFFFFF; --good: #1B7446; --good-bg: #E3F3EA; --bad: #A8322B; --bad-bg: #FBE9E7; --note-bg: #EAF1F8;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F141D; --surface: #19212F; --ink: #E7ECF4; --muted: #9DAAC0; --line: #2E394C;
+  --accent: #63B9E2; --accent-ink: #0B1622; --good: #6CCB97; --good-bg: #173326; --bad: #F2938A; --bad-bg: #3A1D1B; --note-bg: #1E2A3B; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F141D; --surface: #19212F; --ink: #E7ECF4; --muted: #9DAAC0; --line: #2E394C;
+  --accent: #63B9E2; --accent-ink: #0B1622; --good: #6CCB97; --good-bg: #173326; --bad: #F2938A; --bad-bg: #3A1D1B; --note-bg: #1E2A3B; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body);
+  padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+main { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; text-wrap: balance }
+h1 { font-size: 1.75rem } h2 { font-size: 1.3rem } h3 { font-size: 1.05rem }
+p { margin: 0 } .muted { color: var(--muted) } .small { font-size: .875rem }
+.eyebrow { font: 600 .75rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+header { display: flex; flex-direction: column; gap: 8px }
+.units { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.units li { border-bottom: 1px solid var(--line) }
+.unit { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 4px 14px; align-items: center; width: 100%; padding: 16px 4px;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.unit:hover .name { color: var(--accent) }
+.unit .n { font: 700 1.3rem var(--display); color: var(--muted); font-variant-numeric: tabular-nums }
+.unit .name { font: 700 1.1rem var(--display) }
+.unit .eqn { grid-column: 2; font: .85rem var(--mono); color: var(--muted) }
+.unit .best { grid-row: 1 / span 2; grid-column: 3; font-size: .85rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums }
+.unit .best b { display: block; font: 700 1.1rem var(--display); color: var(--ink) }
+.unit .best.pass b { color: var(--good) }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden }
+.bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .25s }
+.top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap }
+.q { font: 500 1.15rem/1.45 var(--body) }
+.choices { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0 }
+.choice { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 13px 14px; text-align: left; font: inherit; color: inherit;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 8px; cursor: pointer; min-width: 0 }
+.choice .k { font: 700 .9rem var(--display); color: var(--muted); flex: none; width: 1.2rem }
+.choice:hover:not(:disabled) { border-color: var(--accent) }
+.choice:disabled { cursor: default; opacity: .75 }
+.choice.right { border-color: var(--good); background: var(--good-bg); opacity: 1 }
+.choice.wrong { border-color: var(--bad); background: var(--bad-bg); opacity: 1 }
+.choice.right .k { color: var(--good) } .choice.wrong .k { color: var(--bad) }
+.fb { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--note-bg); border-radius: 8px }
+.fb .verdict { font: 700 1rem var(--display) } .fb .verdict.ok { color: var(--good) } .fb .verdict.no { color: var(--bad) }
+.fb dt { font: 600 .75rem/1.4 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.fb dd { margin: 0 0 8px } .fb dl { margin: 0 }
+.row { display: flex; gap: 10px; flex-wrap: wrap }
+.btn { font: 600 .95rem var(--body); padding: 11px 18px; border-radius: 8px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer }
+.btn.ghost { background: none; color: var(--accent) }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.score { font: 700 3rem/1 var(--display); font-variant-numeric: tabular-nums }
+.score small { font-size: 1.1rem; color: var(--muted); font-weight: 500 }
+.missed { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none }
+.missed li { padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px }
+.missed .ans { color: var(--good); font-weight: 600 }
+a { color: var(--accent) }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none } }
+</style>
+<main id="app"></main>
+<script>
+const UNITS = /*DATA*/;
+const PASS = 80;
+const app = document.getElementById('app');
+let state = null;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return e;
+}
+function best(id) { try { const v = localStorage.getItem('best-' + id); return v === null ? null : Number(v); } catch (e) { return null; } }
+function saveBest(id, pct) { try { const b = best(id); if (b === null || pct > b) localStorage.setItem('best-' + id, String(pct)); } catch (e) {} }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function home() {
+  state = null;
+  app.replaceChildren(
+    el('header', null,
+      el('p', { class: 'eyebrow' }, '11th Grade Physics · Semester 1'),
+      el('h1', null, 'Most-Missed Questions'),
+      el('p', { class: 'muted' }, 'Ten questions per unit, built around the mistakes students make most often. Each answer explains the trap and the physics. Score ' + PASS + '% or higher to mark a unit ready.')),
+    el('ul', { class: 'units' }, UNITS.map(u => {
+      const b = best(u.id);
+      return el('li', null, el('button', { class: 'unit', id: 'unit-' + u.id, onclick: () => { location.hash = u.id; } },
+        el('span', { class: 'n' }, String(u.num)),
+        el('span', { class: 'name' }, u.title),
+        el('span', { class: 'eqn' }, u.eqn),
+        el('span', { class: 'best' + (b !== null && b >= PASS ? ' pass' : '') }, el('b', null, b === null ? '—' : b + '%'), b === null ? 'not taken' : (b >= PASS ? 'ready' : 'best so far'))));
+    })),
+    el('p', { class: 'small muted' }, 'Scores are saved in this browser only. Questions target well-known physics misconceptions; they are not drawn from your own class results.'));
+}
+
+function start(u, subset) {
+  const qs = (subset || u.quiz.map((_, i) => i)).map(i => {
+    const q = u.quiz[i];
+    return { i, q: q.q, why: q.why, trap: q.trap, correct: q.c[0], choices: shuffle(q.c) };
+  });
+  state = { u, qs, at: 0, missed: [], full: !subset, picked: null };
+  question();
+}
+
+function question() {
+  const s = state, item = s.qs[s.at], letters = 'ABCD';
+  const fb = el('div', { 'aria-live': 'polite' });
+  const btns = item.choices.map((c, k) => el('button', { class: 'choice', id: 'choice-' + k, onclick: () => pick(k) }, el('span', { class: 'k' }, letters[k]), el('span', null, c)));
+  function pick(k) {
+    if (s.picked !== null) return;
+    s.picked = k;
+    const ok = item.choices[k] === item.correct;
+    if (!ok) s.missed.push(item.i);
+    btns.forEach((b, j) => { b.disabled = true; if (item.choices[j] === item.correct) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+    const last = s.at === s.qs.length - 1;
+    const next = el('button', { class: 'btn', id: 'next', onclick: () => { s.at++; s.picked = null; last ? results() : question(); } }, last ? 'See results' : 'Next question');
+    fb.replaceChildren(el('div', { class: 'fb' },
+      el('p', { class: 'verdict ' + (ok ? 'ok' : 'no') }, ok ? 'Correct' : 'Not quite. The answer is: ' + item.correct),
+      el('dl', null, el('dt', null, 'Why'), el('dd', null, item.why), el('dt', null, 'The common trap'), el('dd', null, item.trap)),
+      el('div', { class: 'row' }, next)));
+    next.focus();
+  }
+  app.replaceChildren(
+    el('div', { class: 'top' },
+      el('p', { class: 'eyebrow' }, 'Unit ' + s.u.num + ' · ' + s.u.title + (s.full ? '' : ' · missed questions')),
+      el('a', { href: '#', class: 'small' }, 'All units')),
+    el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': s.qs.length, 'aria-valuenow': s.at }, el('i', { style: 'width:' + (100 * s.at / s.qs.length) + '%' })),
+    el('p', { class: 'small muted' }, 'Question ' + (s.at + 1) + ' of ' + s.qs.length),
+    el('h2', { class: 'q' }, item.q),
+    el('div', { class: 'choices' }, btns),
+    fb);
+  window.scrollTo(0, 0);
+}
+
+function results() {
+  const s = state, n = s.qs.length, right = n - s.missed.length, pct = Math.round(100 * right / n);
+  if (s.full) saveBest(s.u.id, pct);
+  const pass = pct >= PASS, u = s.u, missed = s.missed.slice();
+  app.replaceChildren(
+    el('div', { class: 'top' }, el('p', { class: 'eyebrow' }, 'Unit ' + u.num + ' · ' + u.title + ' · results'), el('a', { href: '#', class: 'small' }, 'All units')),
+    el('p', { class: 'score' }, pct + '%', el('small', null, '  ' + right + ' of ' + n + ' correct')),
+    el('p', null, !s.full ? (missed.length ? 'Some of these are still catching you. Reread the matching Cornell notes cue, then try again.' : 'You fixed every question you missed. Retake the full quiz tomorrow to check it stuck.')
+      : pass ? 'Ready. You are at or above the ' + PASS + '% target for this unit. Retake it in a few days to make sure it sticks.'
+      : 'Not there yet. The target is ' + PASS + '%. Review the questions below with your Cornell notes, then retry the ones you missed.'),
+    el('div', { class: 'row' },
+      missed.length ? el('button', { class: 'btn', id: 'retry-missed', onclick: () => start(u, missed) }, 'Retry missed questions (' + missed.length + ')') : null,
+      el('button', { class: 'btn ghost', id: 'restart', onclick: () => start(u) }, 'Restart full quiz')),
+    missed.length ? el('h3', null, 'Questions to review') : null,
+    missed.length ? el('ul', { class: 'missed' }, missed.map(i => { const q = u.quiz[i]; return el('li', null, el('p', null, q.q), el('p', { class: 'ans' }, 'Answer: ' + q.c[0]), el('p', { class: 'muted' }, q.why)); })) : null);
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const id = (location.hash || '').replace('#', '');
+  const u = UNITS.find(x => x.id === id);
+  u ? start(u) : home();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
