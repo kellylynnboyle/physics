@@ -171,7 +171,7 @@ Electricity, magnetism, waves, light, plate tectonics, earthquakes, and nuclear 
 Everything is generated from the unit files in `content/`. Edit a unit file, then run:
 
 ```sh
-python3 build/make_figures.py          # diagrams (needs matplotlib)
-NODE_PATH=$(npm root -g) node build/make_notes.js   # Cornell notes (needs the docx package)
-python3 build/build_site.py            # unit pages, tracker, quiz
+python3 tools/make_figures.py          # diagrams (needs matplotlib)
+NODE_PATH=$(npm root -g) node tools/make_notes.js   # Cornell notes (needs the docx package)
+python3 tools/build_site.py            # unit pages, tracker, quiz
 ```

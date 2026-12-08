@@ -1,0 +1,188 @@
+<title>Physics Most-Missed Quizzes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centered column. Unit tabs on top, a row of ten progress marks, then a single question card. */
+:root {
+  --bg: #eef1f6; --surface: #ffffff; --ink: #14213d; --muted: #56627a; --line: #cfd6e3;
+  --accent: #1d4e89; --accent-ink: #ffffff; --tint: #e3ebf7;
+  --good: #1f7a4d; --good-bg: #e2f3ea; --bad: #b3362b; --bad-bg: #fbe7e4; --trap: #8a5a00; --trap-bg: #fdf1d6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1522; --surface: #182132; --ink: #e8edf6; --muted: #9eabc2; --line: #2e3a50;
+  --accent: #8ab4f0; --accent-ink: #0f1522; --tint: #1f2c44;
+  --good: #6fd3a0; --good-bg: #153326; --bad: #f29488; --bad-bg: #3a1c19; --trap: #f0c26a; --trap-bg: #3a2c10;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1522; --surface: #182132; --ink: #e8edf6; --muted: #9eabc2; --line: #2e3a50;
+  --accent: #8ab4f0; --accent-ink: #0f1522; --tint: #1f2c44;
+  --good: #6fd3a0; --good-bg: #153326; --bad: #f29488; --bad-bg: #3a1c19; --trap: #f0c26a; --trap-bg: #3a2c10;
+  color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5 }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px }
+h1 { font-family: var(--display); font-size: 1.7rem; line-height: 1.15; margin: 0; text-wrap: balance }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px }
+.tab { font: 500 0.9rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.tab .best { font-size: 0.78rem; opacity: 0.85; font-variant-numeric: tabular-nums }
+.marks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+.mark { width: 26px; height: 8px; border-radius: 4px; background: var(--line) }
+.mark.now { background: var(--accent) } .mark.ok { background: var(--good) } .mark.no { background: var(--bad) }
+.count { margin-left: auto; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+  display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.eyebrow { font: 500 0.75rem var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.stem { font-family: var(--display); font-weight: 500; font-size: 1.2rem; line-height: 1.35; margin: 0 }
+.choices { display: flex; flex-direction: column; gap: 10px }
+.choice { text-align: left; font: 400 1rem var(--body); color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer;
+  display: flex; gap: 12px; align-items: baseline }
+.choice .key { font: 700 0.85rem var(--display); color: var(--muted); flex: none; width: 1.1em }
+.choice:hover:not(:disabled) { border-color: var(--accent); background: var(--tint) }
+.choice:disabled { cursor: default; opacity: 1 }
+.choice.right { border-color: var(--good); background: var(--good-bg) }
+.choice.wrong { border-color: var(--bad); background: var(--bad-bg) }
+.choice .tag { margin-left: auto; font-size: 0.78rem; font-weight: 600; flex: none }
+.choice.right .tag { color: var(--good) } .choice.wrong .tag { color: var(--bad) }
+.feedback { display: flex; flex-direction: column; gap: 10px }
+.verdict { font: 700 1.05rem var(--display); margin: 0 }
+.verdict.ok { color: var(--good) } .verdict.no { color: var(--bad) }
+.why { margin: 0 }
+.trap { margin: 0; background: var(--trap-bg); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem }
+.trap b { color: var(--trap) }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+.btn { font: 600 0.95rem var(--body); border-radius: 10px; padding: 11px 18px; cursor: pointer;
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink) }
+.btn.ghost { background: transparent; color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.score { font: 700 2.6rem var(--display); line-height: 1; font-variant-numeric: tabular-nums; margin: 0 }
+.score small { font-size: 1rem; font-weight: 500; color: var(--muted) }
+.missed { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px }
+.missed b { font-family: var(--display) }
+.foot { color: var(--muted); font-size: 0.85rem; margin: 0 }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Physics Most-Missed Quizzes</h1>
+    <p class="lede">Ten questions per unit on the ideas students most often get wrong. Pick an answer to see why it is right and which trap the question sets. Goal: 8 out of 10.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Units"></nav>
+  <div class="marks" id="marks" aria-hidden="true"></div>
+  <main class="card" id="card" aria-live="polite"></main>
+  <p class="foot">Uses g = 9.8 m/s². Your best scores are remembered in this browser only.</p>
+</div>
+
+<script>
+const UNITS = /*__DATA__*/[];
+const KEYS = ["A", "B", "C", "D"];
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("physics-quiz-best") || "{}"); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem("physics-quiz-best", JSON.stringify(v)); } catch (e) {} },
+};
+let best = store.get();
+let S = null; // { u, order:[question indexes], pos, results:{qi:bool}, picks:{qi:choice}, shuffles:{qi:[...]}, retry }
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function start(u, only) {
+  const qs = UNITS[u].questions;
+  const order = only || qs.map((_, i) => i);
+  S = { u, order, pos: 0, results: {}, picks: {}, shuffles: {}, retry: !!only };
+  order.forEach((qi) => { S.shuffles[qi] = shuffle(qs[qi].c.map((_, i) => i)); });
+  render();
+}
+
+function renderTabs() {
+  const tabs = document.getElementById("tabs"); tabs.textContent = "";
+  UNITS.forEach((unit, i) => {
+    const b = el("button", "tab"); b.type = "button"; b.id = "tab-" + unit.id; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(i === S.u));
+    b.append(el("span", null, unit.short));
+    if (best[unit.id] != null) b.append(el("span", "best", best[unit.id] + "/" + unit.questions.length));
+    b.addEventListener("click", () => start(i));
+    tabs.append(b);
+  });
+}
+
+function renderMarks(done) {
+  const m = document.getElementById("marks"); m.textContent = "";
+  S.order.forEach((qi, i) => {
+    const d = el("span", "mark");
+    if (qi in S.results) d.classList.add(S.results[qi] ? "ok" : "no"); else if (i === S.pos && !done) d.classList.add("now");
+    m.append(d);
+  });
+  const right = Object.values(S.results).filter(Boolean).length;
+  m.append(el("span", "count", right + " correct of " + Object.keys(S.results).length + " answered"));
+}
+
+function render() {
+  renderTabs();
+  const card = document.getElementById("card"); card.textContent = "";
+  const unit = UNITS[S.u];
+  if (S.pos >= S.order.length) return renderResults(card, unit);
+  renderMarks(false);
+  const qi = S.order[S.pos], q = unit.questions[qi], answered = qi in S.results;
+  card.append(el("div", "eyebrow", unit.title + " · Question " + (S.pos + 1) + " of " + S.order.length + (S.retry ? " · retry" : "")));
+  card.append(el("h2", "stem", q.q));
+  const list = el("div", "choices");
+  S.shuffles[qi].forEach((ci, k) => {
+    const b = el("button", "choice"); b.type = "button"; b.id = "choice-" + k;
+    b.append(el("span", "key", KEYS[k]), el("span", null, q.c[ci]));
+    if (answered) {
+      b.disabled = true;
+      if (ci === q.a) { b.classList.add("right"); b.append(el("span", "tag", "Correct answer")); }
+      else if (ci === S.picks[qi]) { b.classList.add("wrong"); b.append(el("span", "tag", "Your answer")); }
+    } else b.addEventListener("click", () => { S.picks[qi] = ci; S.results[qi] = ci === q.a; render(); });
+    list.append(b);
+  });
+  card.append(list);
+  if (answered) {
+    const fb = el("div", "feedback");
+    fb.append(el("p", "verdict " + (S.results[qi] ? "ok" : "no"), S.results[qi] ? "Correct." : "Not quite."));
+    fb.append(el("p", "why", q.why));
+    const trap = el("p", "trap"); trap.append(el("b", null, "The trap: "), document.createTextNode(q.trap));
+    fb.append(trap);
+    card.append(fb);
+    const next = el("button", "btn", S.pos + 1 < S.order.length ? "Next question" : "See results"); next.type = "button"; next.id = "next";
+    next.addEventListener("click", () => { S.pos++; render(); });
+    const row = el("div", "actions"); row.append(next); card.append(row);
+    next.focus();
+  }
+}
+
+function renderResults(card, unit) {
+  renderMarks(true);
+  const total = S.order.length, right = S.order.filter((qi) => S.results[qi]).length;
+  if (!S.retry) { best[unit.id] = Math.max(best[unit.id] || 0, right); store.set(best); renderTabs(); }
+  card.append(el("div", "eyebrow", unit.title + (S.retry ? " · retry results" : " · results")));
+  const score = el("p", "score", right + " "); score.append(el("small", null, "of " + total + " correct")); card.append(score);
+  const pass = right / total >= 0.8;
+  card.append(el("p", "why", S.retry
+    ? (right === total ? "You fixed every question you missed. Run the full quiz again tomorrow to check that it stuck." : "Some of these are still catching you. Reread the explanations, review that part of your Cornell notes, and retry.")
+    : (pass ? "Mastery mark reached (8 of 10 or better). Record it in your progress tracker." : "Below the 8 of 10 mastery mark. Review the objectives below in your Cornell notes, then retry the questions you missed.")));
+  const missed = S.order.filter((qi) => !S.results[qi]);
+  if (missed.length) {
+    card.append(el("div", "eyebrow", "Objectives to review"));
+    const ul = el("ul", "missed"), seen = new Set();
+    missed.forEach((qi) => { const o = unit.questions[qi].obj; if (seen.has(o)) return; seen.add(o);
+      const li = el("li"); li.append(el("b", null, o + " "), document.createTextNode(unit.objectives[o] || "")); ul.append(li); });
+    card.append(ul);
+  }
+  const row = el("div", "actions");
+  if (missed.length) { const r = el("button", "btn", "Retry missed (" + missed.length + ")"); r.type = "button"; r.id = "retry"; r.addEventListener("click", () => start(S.u, missed)); row.append(r); }
+  const again = el("button", "btn ghost", "Restart this unit"); again.type = "button"; again.id = "restart"; again.addEventListener("click", () => start(S.u)); row.append(again);
+  if (S.u + 1 < UNITS.length) { const n = el("button", "btn ghost", "Next unit: " + UNITS[S.u + 1].short); n.type = "button"; n.id = "next-unit"; n.addEventListener("click", () => start(S.u + 1)); row.append(n); }
+  card.append(row);
+}
+
+start(0);
+</script>
