@@ -1,0 +1,640 @@
+{
+  "id": "01-kinematics",
+  "num": 1,
+  "title": "Kinematics",
+  "short": "Kinematics",
+  "subtitle": "Physics | Semester 1, Unit 1 | Displacement, velocity, acceleration, motion graphs, free fall",
+  "weeks": "Weeks 1-4",
+  "ngss": [
+    [
+      "HS-PS2-1",
+      "Supports: describing acceleration is the first half of Newton's second law (a = F_net/m)."
+    ],
+    [
+      "SEP 4 / SEP 5",
+      "Analyzing and interpreting data; using mathematics and computational thinking (motion graphs, kinematic equations)."
+    ],
+    [
+      "CCC: Patterns / Scale, proportion, quantity",
+      "Linear vs. squared relationships (d grows with t squared)."
+    ]
+  ],
+  "targets": [
+    "I can tell distance from displacement and speed from velocity.",
+    "I can calculate acceleration and say whether an object is speeding up or slowing down.",
+    "I can read position-time and velocity-time graphs (slope and area).",
+    "I can choose and use a kinematic equation to solve a constant-acceleration problem.",
+    "I can solve free-fall problems using g = 9.8 m/s² downward."
+  ],
+  "essential": "How can we describe and predict where an object will be and how fast it will be moving?",
+  "concepts": [
+    "Scalars vs. vectors; distance vs. displacement; speed vs. velocity",
+    "Average vs. instantaneous velocity",
+    "Acceleration as the rate of change of velocity (sign shows direction, not 'slowing down')",
+    "Position-time graphs (slope = velocity) and velocity-time graphs (slope = acceleration, area = displacement)",
+    "The four constant-acceleration (kinematic) equations and the GUESS problem-solving method",
+    "Free fall: every object accelerates at 9.8 m/s² downward when air resistance is ignored"
+  ],
+  "sections": [
+    {
+      "t": "1. Describing Motion: Distance, Displacement, Speed, Velocity",
+      "rows": [
+        [
+          "What is the difference between a scalar and a vector?",
+          [
+            "A **scalar** has size only (distance, speed, time, mass).",
+            "A **vector** has size **and direction** (displacement, velocity, acceleration, force).",
+            "In one dimension the direction is shown with a sign: + (right or up) and - (left or down)."
+          ]
+        ],
+        [
+          "How is displacement different from distance?",
+          [
+            "**Distance** = total path length traveled (scalar). It never decreases.",
+            "**Displacement** (Δx) = change in position = final position - initial position (vector).",
+            "Worked example: a runner completes 3 laps of a 400 m track. Distance = 3 × 400 = **1200 m**. She ends where she started, so displacement = **0 m**."
+          ]
+        ],
+        [
+          "How do I calculate average speed and average velocity?",
+          [
+            "**Average speed** = total distance ÷ total time.",
+            "**Average velocity** = displacement ÷ time:  v = Δx / Δt  (unit: m/s).",
+            "Worked example: you walk 4.0 m east, then 3.0 m west, in 7.0 s. Distance = 7.0 m, so average speed = 7.0 / 7.0 = **1.0 m/s**. Displacement = 4.0 - 3.0 = 1.0 m east, so average velocity = 1.0 / 7.0 = **0.14 m/s east**.",
+            "Sense check: velocity can be smaller than speed, never larger."
+          ]
+        ],
+        [
+          "What does 'instantaneous velocity' mean?",
+          [
+            "The velocity at one instant, like a speedometer reading plus a direction.",
+            "On a position-time graph it is the slope at that one point."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics C.1",
+          "Classify vectors and scalars"
+        ],
+        [
+          "Physics D.1",
+          "Distance and displacement in one dimension"
+        ],
+        [
+          "Physics D.2",
+          "Speed and velocity in one dimension"
+        ],
+        [
+          "Grade 8 H.1",
+          "Calculate velocity from time and distance"
+        ],
+        [
+          "Grade 8 H.2",
+          "Calculate distance from velocity and time"
+        ],
+        [
+          "Grade 8 H.3",
+          "Calculate time from velocity and distance"
+        ],
+        [
+          "Grade 8 H.4",
+          "Calculate velocity, distance, and time I"
+        ],
+        [
+          "Grade 8 H.5",
+          "Calculate velocity, distance, and time II"
+        ]
+      ]
+    },
+    {
+      "t": "2. Acceleration",
+      "rows": [
+        [
+          "What is acceleration, and what is its unit?",
+          [
+            "**Acceleration** = how fast velocity changes:  a = Δv / Δt = (v_f - v_i) / t.",
+            "Unit: **m/s²** (meters per second, each second).",
+            "Worked example: a car goes from rest to 27 m/s in 9.0 s. a = (27 - 0) / 9.0 = **3.0 m/s²**. It gains 3.0 m/s of velocity every second."
+          ]
+        ],
+        [
+          "Does negative acceleration always mean slowing down?",
+          [
+            "**No.** The sign of acceleration only gives its direction.",
+            "Rule: velocity and acceleration with the **same sign** = speeding up. **Opposite signs** = slowing down.",
+            "Example: a car moving in the negative direction (v = -10 m/s) with a = -2 m/s² is **speeding up**."
+          ]
+        ],
+        [
+          "What are the three ways an object can accelerate?",
+          [
+            "Speed up, slow down, or **change direction**.",
+            "A car rounding a curve at a steady 20 m/s is accelerating because its direction changes."
+          ]
+        ],
+        [
+          "If an object moves at constant velocity, what is its acceleration?",
+          [
+            "**Zero**, no matter how fast it is moving. A jet cruising at a steady 250 m/s in a straight line has a = 0."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics D.3",
+          "Acceleration in one dimension"
+        ],
+        [
+          "Grade 8 I.1",
+          "Identify whether objects are accelerating"
+        ],
+        [
+          "Grade 8 KK.4",
+          "Abbreviate time, length, speed, and acceleration units"
+        ]
+      ]
+    },
+    {
+      "t": "3. Motion Graphs",
+      "rows": [
+        [
+          "What does the slope of a position-time graph tell me?",
+          [
+            "**Slope = velocity.** Steeper line = faster.",
+            "Straight line = constant velocity. **Horizontal line = at rest.** Curved line = accelerating.",
+            "A line sloping downward means moving in the negative direction."
+          ]
+        ],
+        [
+          "What do the slope and the area of a velocity-time graph tell me?",
+          [
+            "**Slope = acceleration.** Horizontal line = constant velocity (a = 0), not 'at rest'.",
+            "**Area between the line and the time axis = displacement.**",
+            "Worked example: velocity rises steadily from 0 to 10 m/s in 4.0 s. Slope = 10 / 4.0 = **2.5 m/s²**. Area of the triangle = ½ × 4.0 × 10 = **20 m**."
+          ]
+        ],
+        [
+          "On a velocity-time graph, how do I know when the object changes direction?",
+          [
+            "When the line **crosses the time axis** (velocity changes sign).",
+            "A v-t line above the axis but sloping down means still moving forward, only slower."
+          ]
+        ],
+        [
+          "How does a motion map (dot diagram) show speeding up?",
+          [
+            "Dots are drawn at equal time intervals. **Even spacing** = constant velocity. **Spacing that grows** = speeding up. **Spacing that shrinks** = slowing down."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Grade 8 H.6",
+          "Create a distance-time graph"
+        ],
+        [
+          "Grade 8 H.7",
+          "Interpret distance-time graphs"
+        ]
+      ],
+      "ixlNote": "No IXL skill covers velocity-time graphs or motion maps. Use the Physics Classroom Kinematics Concept Builders (start with 'Name That Motion' and 'Acceleration')."
+    },
+    {
+      "t": "4. Kinematic Equations (constant acceleration)",
+      "rows": [
+        [
+          "What are the four kinematic equations?",
+          [
+            "**v_f = v_i + a·t**   (no d)",
+            "**d = v_i·t + ½·a·t²**   (no v_f)",
+            "**v_f² = v_i² + 2·a·d**   (no t)",
+            "**d = ½·(v_i + v_f)·t**   (no a)",
+            "They work only when acceleration is **constant**."
+          ]
+        ],
+        [
+          "How do I choose which equation to use?",
+          [
+            "Use **GUESS**: **G**ivens, **U**nknown, **E**quation, **S**ubstitute, **S**olve.",
+            "List the five variables (d, v_i, v_f, a, t). You know three and want one. Pick the equation that **leaves out** the fifth.",
+            "Hidden givens: 'starts from rest' means v_i = 0. 'Comes to a stop' means v_f = 0."
+          ]
+        ],
+        [
+          "A car starts from rest and accelerates at 3.0 m/s² for 9.0 s. How far does it go?",
+          [
+            "Givens: v_i = 0, a = 3.0 m/s², t = 9.0 s. Unknown: d. No v_f, so use d = v_i·t + ½·a·t².",
+            "d = 0 + ½ × 3.0 × (9.0)² = ½ × 3.0 × 81 = **121.5 m ≈ 120 m**.",
+            "Sense check: average velocity is 13.5 m/s for 9.0 s, and 13.5 × 9.0 = 121.5 m. ✓"
+          ]
+        ],
+        [
+          "A car moving at 30 m/s brakes at -6.0 m/s². How far does it travel before stopping?",
+          [
+            "Givens: v_i = 30 m/s, v_f = 0, a = -6.0 m/s². Unknown: d. No t, so use v_f² = v_i² + 2·a·d.",
+            "0 = (30)² + 2 × (-6.0) × d, so d = 900 / 12 = **75 m**.",
+            "Key pattern: stopping distance depends on **v²**. Double the speed and the stopping distance is **4 times** as long."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics D.4",
+          "Solve problems using kinematic equations"
+        ]
+      ]
+    },
+    {
+      "t": "5. Free Fall",
+      "rows": [
+        [
+          "What is free fall, and what is the acceleration of a falling object?",
+          [
+            "**Free fall** = motion with gravity as the only force (air resistance ignored).",
+            "Every object in free fall accelerates at **g = 9.8 m/s² downward**, whatever its mass.",
+            "A bowling ball and a marble dropped together land together (without air resistance)."
+          ]
+        ],
+        [
+          "A rock is dropped from rest. How fast is it moving and how far has it fallen after 3.0 s?",
+          [
+            "Take down as positive. v_i = 0, a = 9.8 m/s², t = 3.0 s.",
+            "v_f = 0 + 9.8 × 3.0 = **29.4 m/s**.",
+            "d = ½ × 9.8 × (3.0)² = 4.9 × 9.0 = **44.1 m**.",
+            "Pattern: distance fallen grows with **t²** (4.9 m after 1 s, 19.6 m after 2 s, 44.1 m after 3 s)."
+          ]
+        ],
+        [
+          "A ball is thrown straight up. What are its velocity and acceleration at the very top?",
+          [
+            "Velocity = **0** for an instant. Acceleration = **9.8 m/s² downward**, the same as everywhere else in the flight.",
+            "If acceleration were zero at the top, the ball would stay there."
+          ]
+        ],
+        [
+          "A ball is thrown straight up at 19.6 m/s. How long does it rise, how high does it go, and how long is the whole flight?",
+          [
+            "Take up as positive. v_i = +19.6 m/s, a = -9.8 m/s², v_f = 0 at the top.",
+            "Time up: t = (0 - 19.6) / (-9.8) = **2.0 s**.",
+            "Height: d = (v_f² - v_i²) / (2a) = (0 - 384.16) / (-19.6) = **19.6 m**.",
+            "The trip down takes the same time, so total flight = **4.0 s**, and it returns at 19.6 m/s downward (same speed as launch)."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics D.4",
+          "Solve problems using kinematic equations (free-fall items)"
+        ]
+      ],
+      "ixlNote": "Also use the Physics Classroom Concept Builders 'Free Fall' and 'Up and Down' (listed under Vectors and Projectiles)."
+    },
+    {
+      "t": "6. Labs and Measurement",
+      "rows": [
+        [
+          "In the constant-velocity lab (buggy or rolling ball), what are the variables and what does the graph show?",
+          [
+            "Procedure: mark positions every 0.5 m, time the buggy to each mark, repeat for 3 trials, and plot position (y) against time (x).",
+            "**Independent variable:** time. **Dependent variable:** position.",
+            "The slope of the best-fit line is the buggy's **velocity**:  v = Δx / Δt."
+          ]
+        ],
+        [
+          "In the cart-on-a-ramp lab, how do I find the acceleration?",
+          [
+            "Release the cart from rest and measure the time to travel a known distance d.",
+            "From d = ½·a·t² (v_i = 0):  **a = 2d / t²**.",
+            "Independent variable: ramp height or distance. Dependent variable: time (and the calculated acceleration)."
+          ]
+        ],
+        [
+          "How can I measure g with a falling object?",
+          [
+            "Drop an object from a measured height h and time the fall (video or a photogate works best):  **g = 2h / t²**.",
+            "Percent error = |measured - 9.8| / 9.8 × 100%.",
+            "Report answers with the correct number of **significant figures** (no more than the least precise measurement)."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics A.1",
+          "The process of scientific inquiry"
+        ],
+        [
+          "Physics A.2",
+          "Identify independent and dependent variables"
+        ],
+        [
+          "Physics A.3",
+          "Identify the experimental question"
+        ],
+        [
+          "Physics B.1",
+          "Identify significant figures in measurements"
+        ],
+        [
+          "Physics B.3",
+          "Multiply and divide with significant figures"
+        ],
+        [
+          "Physics B.4",
+          "Calculations with significant figures"
+        ],
+        [
+          "Grade 8 A.2",
+          "Identify laboratory tools"
+        ],
+        [
+          "Grade 8 A.3",
+          "Laboratory safety equipment"
+        ]
+      ]
+    }
+  ],
+  "mnemonics": [
+    [
+      "GUESS: Givens, Unknown, Equation, Substitute, Solve",
+      "Every calculation problem. Write the givens before touching the calculator."
+    ],
+    [
+      "Pick the equation that is missing the variable you do not have and do not want",
+      "Choosing among the four kinematic equations."
+    ],
+    [
+      "Same signs speed up, opposite signs slow down",
+      "Deciding what an acceleration does to the speed."
+    ],
+    [
+      "Position-time: slope is velocity. Velocity-time: slope is acceleration, area is displacement",
+      "Any motion graph question."
+    ],
+    [
+      "'From rest' means v_i = 0; 'stops' means v_f = 0; 'dropped' means v_i = 0 and a = 9.8 m/s² down",
+      "Finding hidden givens in word problems."
+    ]
+  ],
+  "summary": "Kinematics describes motion without asking what causes it. Position, displacement, velocity, and acceleration are linked: velocity is how fast position changes, and acceleration is how fast velocity changes. Graphs show the same links (slope of position-time is velocity; slope of velocity-time is acceleration; area under velocity-time is displacement). When acceleration is constant, four equations connect d, v_i, v_f, a, and t, and free fall is the special case where a = 9.8 m/s² downward for every object.",
+  "visuals": [
+    {
+      "fig": "k_pt",
+      "caption": "Position-time graph: a straight sloped line is constant velocity, a flat line is at rest.",
+      "rule": "slope = velocity = Δx / Δt"
+    },
+    {
+      "fig": "k_vt",
+      "caption": "Velocity-time graph: the slope is the acceleration and the shaded area is the displacement.",
+      "rule": "slope = a;  area = Δx"
+    },
+    {
+      "fig": "k_dots",
+      "caption": "Motion map: dots at equal time intervals. Even spacing is constant velocity; growing spacing is speeding up.",
+      "rule": "equal spacing: a = 0;  growing spacing: a > 0"
+    },
+    {
+      "fig": "k_fall",
+      "caption": "Free fall from rest: the dot spacing grows every second because the object gains 9.8 m/s each second.",
+      "rule": "v = g·t;  d = ½·g·t²"
+    }
+  ],
+  "noIxl": "Velocity-time graphs, motion maps (dot diagrams), and free-fall concepts have no dedicated IXL skill. Use the Physics Classroom Concept Builders: Distance vs. Displacement, Speed-Distance-Time, Acceleration, Name That Motion, Free Fall, Up and Down.",
+  "objectives": [
+    [
+      "K1",
+      "Distinguish distance from displacement and speed from velocity, and calculate each for one-dimensional motion.",
+      "SEP 5"
+    ],
+    [
+      "K2",
+      "Calculate acceleration and predict whether an object speeds up, slows down, or changes direction from the signs of v and a.",
+      "SEP 5"
+    ],
+    [
+      "K3",
+      "Interpret and sketch position-time and velocity-time graphs, using slope and area.",
+      "SEP 4"
+    ],
+    [
+      "K4",
+      "Select and apply the kinematic equations to solve constant-acceleration problems using GUESS.",
+      "SEP 5; supports HS-PS2-1"
+    ],
+    [
+      "K5",
+      "Solve free-fall problems and explain why mass does not affect free-fall acceleration.",
+      "SEP 5, SEP 6"
+    ],
+    [
+      "K6",
+      "Collect and graph motion data, identify variables, and report results with a percent error.",
+      "SEP 3, SEP 4"
+    ]
+  ],
+  "resources": [
+    [
+      "The Physics Classroom: 1-D Kinematics tutorial",
+      "https://www.physicsclassroom.com/class/1DKin",
+      "Reading for every lesson in this unit, with animations and check-your-understanding questions."
+    ],
+    [
+      "The Physics Classroom: Concept Builders (Kinematics)",
+      "https://www.physicsclassroom.com/Concept-Builder/1D-Kinematics",
+      "Self-checking practice on graphs, dot diagrams, and free fall."
+    ],
+    [
+      "PhET simulation: The Moving Man",
+      "https://phet.colorado.edu/en/simulations/moving-man",
+      "Set position, velocity, and acceleration and watch the three graphs draw themselves."
+    ],
+    [
+      "Khan Academy: High School Physics",
+      "https://www.khanacademy.org/science/highschool-physics",
+      "Video lessons and mastery practice; open the unit that matches this topic."
+    ],
+    [
+      "OpenStax High School Physics, Chapters 2-3",
+      "https://openstax.org/details/books/physics",
+      "Free textbook chapters: Motion in One Dimension; Acceleration."
+    ],
+    [
+      "IXL Physics, sections C and D",
+      "https://www.ixl.com/science/physics",
+      "Skill practice; goal is SmartScore 80+ on each assigned skill."
+    ]
+  ],
+  "practice": [
+    [
+      "A cyclist rides 12 km north, then 5 km south, in 1.0 h. Find the distance, displacement, average speed, and average velocity.",
+      "Distance 17 km; displacement 7 km north; average speed 17 km/h; average velocity 7 km/h north."
+    ],
+    [
+      "A sprinter reaches 9.0 m/s from rest in 1.8 s. What is the acceleration?",
+      "a = 9.0 / 1.8 = 5.0 m/s²."
+    ],
+    [
+      "A train moving at 20 m/s accelerates at 1.5 m/s² for 8.0 s. What is its final velocity?",
+      "v_f = 20 + 1.5 × 8.0 = 32 m/s."
+    ],
+    [
+      "How far does the train in the previous problem travel during those 8.0 s?",
+      "d = 20 × 8.0 + ½ × 1.5 × 64 = 160 + 48 = 208 m."
+    ],
+    [
+      "A car traveling at 25 m/s stops in 62.5 m. What was its acceleration?",
+      "a = (0 - 625) / (2 × 62.5) = -5.0 m/s²."
+    ],
+    [
+      "A stone is dropped from a bridge and hits the water 2.0 s later. How high is the bridge and how fast is the stone moving at impact?",
+      "h = 4.9 × 4.0 = 19.6 m; v = 9.8 × 2.0 = 19.6 m/s."
+    ],
+    [
+      "A ball is thrown straight up at 14.7 m/s. How long until it returns to the thrower's hand?",
+      "Time up = 14.7 / 9.8 = 1.5 s; total = 3.0 s."
+    ],
+    [
+      "A velocity-time graph is a straight line from 4 m/s at t = 0 to 12 m/s at t = 4 s. Find the acceleration and the displacement.",
+      "a = 8 / 4 = 2.0 m/s²; displacement = ½ × (4 + 12) × 4 = 32 m."
+    ]
+  ],
+  "realworld": [
+    "Stopping distance and speed limits: braking distance grows with the square of speed, which is why school zones are 25 mph.",
+    "Sports timing: sprint splits, pitch speeds, and GPS watch pace are all average velocity calculations.",
+    "Drop towers and amusement rides: riders are in free fall and gain 9.8 m/s every second.",
+    "Self-driving cars and airplane autopilots predict position from velocity and acceleration many times a second.",
+    "Crash-scene reconstruction: skid-mark length gives the starting speed through v² = 2ad."
+  ],
+  "quiz": [
+    {
+      "q": "You walk 4 m east, then 3 m west. What are your distance traveled and your displacement?",
+      "c": [
+        "Distance 7 m; displacement 1 m east",
+        "Distance 1 m; displacement 7 m east",
+        "Distance 7 m; displacement 7 m east",
+        "Distance 1 m; displacement 1 m east"
+      ],
+      "a": 0,
+      "why": "Distance adds every step of the path (4 + 3 = 7 m). Displacement is only the change in position: 4 m east minus 3 m west leaves 1 m east.",
+      "trap": "Treating distance and displacement as the same thing.",
+      "obj": "K1"
+    },
+    {
+      "q": "A ball is thrown straight up. At the very top of its path, what are its velocity and acceleration?",
+      "c": [
+        "Velocity 0; acceleration 0",
+        "Velocity 0; acceleration 9.8 m/s² downward",
+        "Velocity 9.8 m/s downward; acceleration 0",
+        "Velocity 0; acceleration 9.8 m/s² upward"
+      ],
+      "a": 1,
+      "why": "The ball stops for an instant, so v = 0, but gravity never switches off. The acceleration is 9.8 m/s² downward for the whole flight. If it were zero at the top, the ball would hang there.",
+      "trap": "Thinking zero velocity means zero acceleration.",
+      "obj": "K5"
+    },
+    {
+      "q": "A car is moving in the negative direction at -10 m/s and has an acceleration of -2 m/s². What is the car doing?",
+      "c": [
+        "Slowing down",
+        "Speeding up",
+        "Moving at constant speed",
+        "Turning around"
+      ],
+      "a": 1,
+      "why": "Velocity and acceleration have the same sign, so the speed increases: after 1 s the velocity is -12 m/s. The sign of acceleration gives direction, not 'slowing down'.",
+      "trap": "Believing negative acceleration always means slowing down.",
+      "obj": "K2"
+    },
+    {
+      "q": "On a position-time graph, what does a horizontal line mean?",
+      "c": [
+        "The object moves at constant velocity",
+        "The object is at rest",
+        "The object is accelerating",
+        "The object is moving backward"
+      ],
+      "a": 1,
+      "why": "The slope of a position-time graph is the velocity. A horizontal line has zero slope, so the position is not changing.",
+      "trap": "Mixing it up with a velocity-time graph, where a horizontal line means constant velocity.",
+      "obj": "K3"
+    },
+    {
+      "q": "You drive 60 km at 30 km/h, then another 60 km at 60 km/h. What is your average speed for the whole trip?",
+      "c": [
+        "45 km/h",
+        "40 km/h",
+        "50 km/h",
+        "30 km/h"
+      ],
+      "a": 1,
+      "why": "Average speed = total distance ÷ total time. The first leg takes 2 h and the second takes 1 h, so 120 km ÷ 3 h = 40 km/h. You spend more time at the slower speed.",
+      "trap": "Averaging the two speeds (30 + 60) / 2 = 45.",
+      "obj": "K1"
+    },
+    {
+      "q": "A heavy ball and a light ball are dropped from the same height at the same time. Ignoring air resistance, which lands first?",
+      "c": [
+        "The heavy ball",
+        "The light ball",
+        "They land at the same time",
+        "It depends on the height"
+      ],
+      "a": 2,
+      "why": "All objects in free fall accelerate at 9.8 m/s² regardless of mass, so they stay side by side.",
+      "trap": "Thinking heavier objects fall faster.",
+      "obj": "K5"
+    },
+    {
+      "q": "An object is dropped from rest. Compared with the distance it falls in the first 1 s, how far has it fallen after 2 s in total?",
+      "c": [
+        "Twice as far",
+        "Three times as far",
+        "Four times as far",
+        "The same distance"
+      ],
+      "a": 2,
+      "why": "d = ½·g·t². After 1 s: 4.9 m. After 2 s: 19.6 m. Doubling the time makes the distance 2² = 4 times as large.",
+      "trap": "Assuming distance doubles when time doubles (that is only true at constant velocity).",
+      "obj": "K5"
+    },
+    {
+      "q": "On a velocity-time graph, the line slopes downward and crosses the time axis at t = 3 s. What happens at t = 3 s?",
+      "c": [
+        "The object returns to its starting point",
+        "The object changes direction",
+        "The acceleration becomes zero",
+        "The object reaches its maximum speed"
+      ],
+      "a": 1,
+      "why": "Crossing the axis means the velocity changes sign, so the object stops for an instant and reverses. The slope (acceleration) has not changed.",
+      "trap": "Reading a velocity-time graph as if it were a position-time graph.",
+      "obj": "K3"
+    },
+    {
+      "q": "A car starts from rest and accelerates at 2.0 m/s² for 5.0 s. How far does it travel?",
+      "c": [
+        "10 m",
+        "25 m",
+        "50 m",
+        "5.0 m"
+      ],
+      "a": 1,
+      "why": "d = v_i·t + ½·a·t² = 0 + ½ × 2.0 × 25 = 25 m.",
+      "trap": "Forgetting the ½ (50 m), or calculating the final velocity (10 m/s) instead of the distance.",
+      "obj": "K4"
+    },
+    {
+      "q": "A jet flies in a straight line at a steady 250 m/s. What is its acceleration?",
+      "c": [
+        "250 m/s²",
+        "9.8 m/s²",
+        "0 m/s²",
+        "It cannot be determined"
+      ],
+      "a": 2,
+      "why": "Acceleration is the change in velocity. Steady speed in a straight line means no change, so a = 0, however fast the jet is moving.",
+      "trap": "Thinking a fast object must have a large acceleration.",
+      "obj": "K2"
+    }
+  ]
+}

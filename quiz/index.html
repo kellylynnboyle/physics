@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Physics Most-Missed Quizzes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centered column. Unit tabs on top, a row of ten progress marks, then a single question card. */
+:root {
+  --bg: #eef1f6; --surface: #ffffff; --ink: #14213d; --muted: #56627a; --line: #cfd6e3;
+  --accent: #1d4e89; --accent-ink: #ffffff; --tint: #e3ebf7;
+  --good: #1f7a4d; --good-bg: #e2f3ea; --bad: #b3362b; --bad-bg: #fbe7e4; --trap: #8a5a00; --trap-bg: #fdf1d6;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1522; --surface: #182132; --ink: #e8edf6; --muted: #9eabc2; --line: #2e3a50;
+  --accent: #8ab4f0; --accent-ink: #0f1522; --tint: #1f2c44;
+  --good: #6fd3a0; --good-bg: #153326; --bad: #f29488; --bad-bg: #3a1c19; --trap: #f0c26a; --trap-bg: #3a2c10;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1522; --surface: #182132; --ink: #e8edf6; --muted: #9eabc2; --line: #2e3a50;
+  --accent: #8ab4f0; --accent-ink: #0f1522; --tint: #1f2c44;
+  --good: #6fd3a0; --good-bg: #153326; --bad: #f29488; --bad-bg: #3a1c19; --trap: #f0c26a; --trap-bg: #3a2c10;
+  color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5 }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px }
+h1 { font-family: var(--display); font-size: 1.7rem; line-height: 1.15; margin: 0; text-wrap: balance }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 62ch }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px }
+.tab { font: 500 0.9rem var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; display: flex; gap: 8px; align-items: center }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.tab .best { font-size: 0.78rem; opacity: 0.85; font-variant-numeric: tabular-nums }
+.marks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+.mark { width: 26px; height: 8px; border-radius: 4px; background: var(--line) }
+.mark.now { background: var(--accent) } .mark.ok { background: var(--good) } .mark.no { background: var(--bad) }
+.count { margin-left: auto; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px;
+  display: flex; flex-direction: column; gap: 16px; min-width: 0 }
+.eyebrow { font: 500 0.75rem var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted) }
+.stem { font-family: var(--display); font-weight: 500; font-size: 1.2rem; line-height: 1.35; margin: 0 }
+.choices { display: flex; flex-direction: column; gap: 10px }
+.choice { text-align: left; font: 400 1rem var(--body); color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer;
+  display: flex; gap: 12px; align-items: baseline }
+.choice .key { font: 700 0.85rem var(--display); color: var(--muted); flex: none; width: 1.1em }
+.choice:hover:not(:disabled) { border-color: var(--accent); background: var(--tint) }
+.choice:disabled { cursor: default; opacity: 1 }
+.choice.right { border-color: var(--good); background: var(--good-bg) }
+.choice.wrong { border-color: var(--bad); background: var(--bad-bg) }
+.choice .tag { margin-left: auto; font-size: 0.78rem; font-weight: 600; flex: none }
+.choice.right .tag { color: var(--good) } .choice.wrong .tag { color: var(--bad) }
+.feedback { display: flex; flex-direction: column; gap: 10px }
+.verdict { font: 700 1.05rem var(--display); margin: 0 }
+.verdict.ok { color: var(--good) } .verdict.no { color: var(--bad) }
+.why { margin: 0 }
+.trap { margin: 0; background: var(--trap-bg); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem }
+.trap b { color: var(--trap) }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+.btn { font: 600 0.95rem var(--body); border-radius: 10px; padding: 11px 18px; cursor: pointer;
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink) }
+.btn.ghost { background: transparent; color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.score { font: 700 2.6rem var(--display); line-height: 1; font-variant-numeric: tabular-nums; margin: 0 }
+.score small { font-size: 1rem; font-weight: 500; color: var(--muted) }
+.missed { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px }
+.missed b { font-family: var(--display) }
+.foot { color: var(--muted); font-size: 0.85rem; margin: 0 }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Physics Most-Missed Quizzes</h1>
+    <p class="lede">Ten questions per unit on the ideas students most often get wrong. Pick an answer to see why it is right and which trap the question sets. Goal: 8 out of 10.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Units"></nav>
+  <div class="marks" id="marks" aria-hidden="true"></div>
+  <main class="card" id="card" aria-live="polite"></main>
+  <p class="foot">Uses g = 9.8 m/s². Your best scores are remembered in this browser only.</p>
+</div>
+
+<script>
+const UNITS = [{"id": "01-kinematics", "title": "Kinematics", "short": "Kinematics", "objectives": {"K1": "Distinguish distance from displacement and speed from velocity, and calculate each for one-dimensional motion.", "K2": "Calculate acceleration and predict whether an object speeds up, slows down, or changes direction from the signs of v and a.", "K3": "Interpret and sketch position-time and velocity-time graphs, using slope and area.", "K4": "Select and apply the kinematic equations to solve constant-acceleration problems using GUESS.", "K5": "Solve free-fall problems and explain why mass does not affect free-fall acceleration.", "K6": "Collect and graph motion data, identify variables, and report results with a percent error."}, "questions": [{"q": "You walk 4 m east, then 3 m west. What are your distance traveled and your displacement?", "c": ["Distance 7 m; displacement 1 m east", "Distance 1 m; displacement 7 m east", "Distance 7 m; displacement 7 m east", "Distance 1 m; displacement 1 m east"], "a": 0, "why": "Distance adds every step of the path (4 + 3 = 7 m). Displacement is only the change in position: 4 m east minus 3 m west leaves 1 m east.", "trap": "Treating distance and displacement as the same thing.", "obj": "K1"}, {"q": "A ball is thrown straight up. At the very top of its path, what are its velocity and acceleration?", "c": ["Velocity 0; acceleration 0", "Velocity 0; acceleration 9.8 m/s² downward", "Velocity 9.8 m/s downward; acceleration 0", "Velocity 0; acceleration 9.8 m/s² upward"], "a": 1, "why": "The ball stops for an instant, so v = 0, but gravity never switches off. The acceleration is 9.8 m/s² downward for the whole flight. If it were zero at the top, the ball would hang there.", "trap": "Thinking zero velocity means zero acceleration.", "obj": "K5"}, {"q": "A car is moving in the negative direction at -10 m/s and has an acceleration of -2 m/s². What is the car doing?", "c": ["Slowing down", "Speeding up", "Moving at constant speed", "Turning around"], "a": 1, "why": "Velocity and acceleration have the same sign, so the speed increases: after 1 s the velocity is -12 m/s. The sign of acceleration gives direction, not 'slowing down'.", "trap": "Believing negative acceleration always means slowing down.", "obj": "K2"}, {"q": "On a position-time graph, what does a horizontal line mean?", "c": ["The object moves at constant velocity", "The object is at rest", "The object is accelerating", "The object is moving backward"], "a": 1, "why": "The slope of a position-time graph is the velocity. A horizontal line has zero slope, so the position is not changing.", "trap": "Mixing it up with a velocity-time graph, where a horizontal line means constant velocity.", "obj": "K3"}, {"q": "You drive 60 km at 30 km/h, then another 60 km at 60 km/h. What is your average speed for the whole trip?", "c": ["45 km/h", "40 km/h", "50 km/h", "30 km/h"], "a": 1, "why": "Average speed = total distance ÷ total time. The first leg takes 2 h and the second takes 1 h, so 120 km ÷ 3 h = 40 km/h. You spend more time at the slower speed.", "trap": "Averaging the two speeds (30 + 60) / 2 = 45.", "obj": "K1"}, {"q": "A heavy ball and a light ball are dropped from the same height at the same time. Ignoring air resistance, which lands first?", "c": ["The heavy ball", "The light ball", "They land at the same time", "It depends on the height"], "a": 2, "why": "All objects in free fall accelerate at 9.8 m/s² regardless of mass, so they stay side by side.", "trap": "Thinking heavier objects fall faster.", "obj": "K5"}, {"q": "An object is dropped from rest. Compared with the distance it falls in the first 1 s, how far has it fallen after 2 s in total?", "c": ["Twice as far", "Three times as far", "Four times as far", "The same distance"], "a": 2, "why": "d = ½·g·t². After 1 s: 4.9 m. After 2 s: 19.6 m. Doubling the time makes the distance 2² = 4 times as large.", "trap": "Assuming distance doubles when time doubles (that is only true at constant velocity).", "obj": "K5"}, {"q": "On a velocity-time graph, the line slopes downward and crosses the time axis at t = 3 s. What happens at t = 3 s?", "c": ["The object returns to its starting point", "The object changes direction", "The acceleration becomes zero", "The object reaches its maximum speed"], "a": 1, "why": "Crossing the axis means the velocity changes sign, so the object stops for an instant and reverses. The slope (acceleration) has not changed.", "trap": "Reading a velocity-time graph as if it were a position-time graph.", "obj": "K3"}, {"q": "A car starts from rest and accelerates at 2.0 m/s² for 5.0 s. How far does it travel?", "c": ["10 m", "25 m", "50 m", "5.0 m"], "a": 1, "why": "d = v_i·t + ½·a·t² = 0 + ½ × 2.0 × 25 = 25 m.", "trap": "Forgetting the ½ (50 m), or calculating the final velocity (10 m/s) instead of the distance.", "obj": "K4"}, {"q": "A jet flies in a straight line at a steady 250 m/s. What is its acceleration?", "c": ["250 m/s²", "9.8 m/s²", "0 m/s²", "It cannot be determined"], "a": 2, "why": "Acceleration is the change in velocity. Steady speed in a straight line means no change, so a = 0, however fast the jet is moving.", "trap": "Thinking a fast object must have a large acceleration.", "obj": "K2"}]}, {"id": "02-projectile-motion", "title": "Projectile Motion", "short": "Projectiles", "objectives": {"P1": "Resolve a vector into components and combine components into a resultant with magnitude and direction.", "P2": "Explain, using forces, why horizontal velocity is constant while vertical velocity changes.", "P3": "Solve for time of flight, range, and impact velocity of a horizontally launched projectile.", "P4": "Solve for time of flight, maximum height, and range of a projectile launched at an angle.", "P5": "Predict a landing point from measurements, test it, and evaluate the sources of error."}, "questions": [{"q": "A bullet is fired horizontally from a rifle at the same instant an identical bullet is dropped from the same height. Ignoring air resistance, which hits the level ground first?", "c": ["The dropped bullet", "The fired bullet", "They hit at the same time", "It depends on the rifle's muzzle speed"], "a": 2, "why": "Both start with zero vertical velocity and both accelerate downward at 9.8 m/s². Horizontal speed has no effect on fall time.", "trap": "Thinking a faster horizontal speed keeps an object in the air longer.", "obj": "P2"}, {"q": "A ball is thrown at an angle. At the highest point of its path, which statement is true?", "c": ["Its velocity is zero and its acceleration is zero", "Its velocity is zero and its acceleration is 9.8 m/s² downward", "Its velocity is horizontal and its acceleration is 9.8 m/s² downward", "Its velocity is horizontal and its acceleration is zero"], "a": 2, "why": "Only the vertical part of the velocity is zero at the top. The ball is still moving sideways at v_x, and gravity still accelerates it downward.", "trap": "Carrying over 'velocity is zero at the top' from straight-up throws.", "obj": "P4"}, {"q": "Ignoring air resistance, what happens to a projectile's horizontal velocity during its flight?", "c": ["It decreases steadily", "It stays constant", "It increases steadily", "It decreases on the way up and increases on the way down"], "a": 1, "why": "No horizontal force acts on the projectile, so there is no horizontal acceleration.", "trap": "Believing the object 'runs out' of forward motion.", "obj": "P2"}, {"q": "After a ball leaves a thrower's hand (ignore air resistance), which forces act on it?", "c": ["Gravity and the force of the throw", "Gravity only", "The force of the throw only", "No forces act on it"], "a": 1, "why": "The hand's force ends when contact ends. The ball keeps moving forward because of inertia, not because a force is carried with it.", "trap": "Thinking motion requires a force in the direction of motion.", "obj": "P2"}, {"q": "Two balls roll off the same table. Ball A leaves at 2 m/s and ball B leaves at 4 m/s. How do their times in the air and landing distances compare?", "c": ["B is in the air twice as long and lands twice as far", "Same time in the air; B lands twice as far", "Same time in the air and the same distance", "A is in the air longer; B lands farther"], "a": 1, "why": "Fall time depends only on the table height. With the same time and double the horizontal speed, x = v_x·t doubles.", "trap": "Linking a larger horizontal speed to a longer fall time.", "obj": "P3"}, {"q": "A ball is launched at 20 m/s at 30° above the horizontal. What is its initial vertical velocity?", "c": ["17.3 m/s", "10.0 m/s", "20 m/s", "11.5 m/s"], "a": 1, "why": "v_y = v·sin θ = 20 × sin 30° = 20 × 0.50 = 10.0 m/s. The 17.3 m/s value is the horizontal component (cosine).", "trap": "Swapping sine and cosine.", "obj": "P1"}, {"q": "A plane flying level at constant velocity drops a supply crate. Ignoring air resistance, where is the crate when it hits the ground?", "c": ["Far behind the plane", "Directly below the plane", "Ahead of the plane", "Directly below the point where it was released"], "a": 1, "why": "The crate keeps the plane's horizontal velocity while it falls, so it stays directly underneath the plane.", "trap": "Thinking the crate loses its forward motion when released.", "obj": "P2"}, {"q": "A cannon fires at the same speed each time over level ground. Which launch angle gives the same range as 30°?", "c": ["15°", "45°", "60°", "90°"], "a": 2, "why": "Angles that add to 90° give equal ranges. The 60° shot stays up longer but moves forward more slowly.", "trap": "Thinking a bigger angle always goes farther, or that every angle gives a different range.", "obj": "P4"}, {"q": "A stone is thrown horizontally at 15 m/s from a 44.1 m high cliff. How far from the base of the cliff does it land?", "c": ["15 m", "45 m", "66 m", "135 m"], "a": 1, "why": "Fall time: t = √(2 × 44.1 / 9.8) = 3.0 s. Range: x = 15 × 3.0 = 45 m.", "trap": "Using the 15 m/s in the vertical equation, or dividing height by speed to get the time.", "obj": "P3"}, {"q": "Which quantity is the same in both the horizontal and the vertical equations for one projectile?", "c": ["Velocity", "Acceleration", "Displacement", "Time"], "a": 3, "why": "The horizontal and vertical motions happen over the same time interval. Time is the only number you may carry from one direction to the other.", "trap": "Putting a horizontal velocity or distance into a vertical equation.", "obj": "P3"}]}, {"id": "03-newtons-laws", "title": "Newton's Laws", "short": "Newton's Laws", "objectives": {"N1": "Identify the forces acting on an object and represent them in a labeled free-body diagram.", "N2": "Determine the net force and use the first law to explain objects at rest or at constant velocity.", "N3": "Apply F_net = m·a to solve for acceleration, force, or mass in one dimension.", "N4": "Distinguish mass from weight and calculate weight, normal force, and friction.", "N5": "Identify third-law force pairs and explain why they do not cancel.", "N6": "Analyze force, mass, and acceleration data to support the claim that a = F_net / m."}, "questions": [{"q": "A hockey puck slides across perfectly frictionless ice. What horizontal force is needed to keep it moving at constant velocity?", "c": ["A force equal to its weight", "A small constant forward force", "No force at all", "A force that slowly decreases"], "a": 2, "why": "Newton's first law: an object in motion keeps a constant velocity unless a net force acts. Forces change motion; they are not needed to maintain it.", "trap": "Believing motion requires a force.", "obj": "N2"}, {"q": "A large truck collides head-on with a small car. During the collision, how do the forces compare?", "c": ["The truck exerts a larger force on the car", "The car exerts a larger force on the truck", "The forces are equal in size", "Only the truck exerts a force"], "a": 2, "why": "Newton's third law: the forces in an interaction are always equal and opposite. The car is damaged more because its smaller mass gives it a larger acceleration from the same force.", "trap": "Thinking the bigger or faster object pushes harder.", "obj": "N5"}, {"q": "You push a box across the floor at constant velocity with a 50 N horizontal force. What is the friction force on the box?", "c": ["Less than 50 N", "Exactly 50 N", "More than 50 N", "Zero"], "a": 1, "why": "Constant velocity means zero acceleration and zero net force, so friction must exactly balance the 50 N push.", "trap": "Thinking the push must be larger than friction for the box to keep moving.", "obj": "N2"}, {"q": "A book rests on a table. Earth pulls down on the book (its weight). What is the Newton's third law reaction to this force?", "c": ["The table pushing up on the book", "The book pushing down on the table", "The book pulling up on Earth", "The table pushing down on the floor"], "a": 2, "why": "Swap the two objects: Earth pulls on book, so book pulls on Earth. The normal force from the table is a different interaction that acts on the same object as the weight.", "trap": "Calling the normal force the reaction to weight.", "obj": "N5"}, {"q": "An astronaut travels from Earth to the Moon. What happens to the astronaut's mass and weight?", "c": ["Both decrease", "Mass stays the same; weight decreases", "Mass decreases; weight stays the same", "Both stay the same"], "a": 1, "why": "Mass is the amount of matter and does not change. Weight is m·g, and g on the Moon is about one-sixth of Earth's.", "trap": "Using mass and weight as the same thing.", "obj": "N4"}, {"q": "A 10 kg box is pushed to the right with 50 N. Friction acts to the left with 20 N. What is the box's acceleration?", "c": ["5.0 m/s²", "3.0 m/s²", "7.0 m/s²", "2.0 m/s²"], "a": 1, "why": "F_net = 50 - 20 = 30 N. a = F_net / m = 30 / 10 = 3.0 m/s².", "trap": "Using only the applied force (50 / 10 = 5.0) instead of the net force.", "obj": "N3"}, {"q": "The net force on a cart is doubled and the cart's mass is also doubled. What happens to its acceleration?", "c": ["It doubles", "It is four times as large", "It is half as large", "It stays the same"], "a": 3, "why": "a = F_net / m. Doubling both gives 2F / 2m = F / m, so the acceleration is unchanged.", "trap": "Changing only one variable in the ratio.", "obj": "N3"}, {"q": "A skydiver has reached terminal velocity. Which statement is true?", "c": ["The net force is zero", "Gravity is larger than air resistance", "No forces act on the skydiver", "Air resistance is larger than gravity"], "a": 0, "why": "Terminal velocity is a constant velocity, so the acceleration and the net force are zero. Air resistance equals the weight.", "trap": "Thinking a moving object must have a net force in its direction of motion.", "obj": "N2"}, {"q": "A person stands on a scale in an elevator moving upward at constant speed. Compared with the reading at rest, the scale reads:", "c": ["More", "Less", "The same", "Zero"], "a": 2, "why": "Constant speed means zero acceleration, so the normal force still equals the weight. The reading changes only while the elevator accelerates.", "trap": "Thinking 'moving up' means 'pushed harder'. Only acceleration changes the reading.", "obj": "N4"}, {"q": "A horse pulls on a cart, and by the third law the cart pulls back on the horse equally. How can the cart accelerate?", "c": ["It cannot; the forces cancel", "The horse's pull is slightly larger than the cart's pull", "The forces on the cart alone are unbalanced", "The horse pulls first, before the cart reacts"], "a": 2, "why": "The third-law forces act on different objects, so they never cancel each other. Look only at the cart: the pull on it is larger than the friction on it, so it accelerates.", "trap": "Adding together forces that act on different objects.", "obj": "N5"}]}, {"id": "04-momentum", "title": "Momentum", "short": "Momentum", "objectives": {"M1": "Calculate the momentum of an object and the total momentum of a system, using signs for direction.", "M2": "Apply the impulse-momentum theorem to find force, time, or change in velocity.", "M3": "Explain how collision time affects force and evaluate safety designs.", "M4": "Use conservation of momentum to predict velocities after collisions and explosions.", "M5": "Classify collisions as elastic or inelastic by comparing kinetic energy before and after.", "M6": "Design, test, and refine a device that minimizes the force on an object in a collision."}, "questions": [{"q": "Two balls of equal mass hit a wall at the same speed. Ball A sticks to the wall. Ball B bounces straight back at nearly the same speed. Which ball receives the larger impulse from the wall?", "c": ["Ball A, because it stops completely", "Ball B, because its momentum changes more", "They receive the same impulse", "Neither receives an impulse"], "a": 1, "why": "Ball A's velocity changes from v to 0. Ball B's changes from v to -v, about twice as much. Impulse equals the change in momentum, so B's is about double.", "trap": "Thinking that stopping is the largest possible change.", "obj": "M2"}, {"q": "A fast-moving truck hits a bug. Compared with the truck's change in momentum, the bug's change in momentum is:", "c": ["Much larger", "Much smaller", "The same size, in the opposite direction", "Zero"], "a": 2, "why": "The forces are equal and opposite and act for the same time, so the impulses and momentum changes are equal and opposite. The bug's velocity changes enormously only because its mass is tiny.", "trap": "Confusing change in momentum with change in velocity.", "obj": "M4"}, {"q": "How does an airbag protect a passenger in a crash?", "c": ["It reduces the passenger's change in momentum", "It reduces the impulse on the passenger", "It increases the stopping time, which reduces the force", "It increases the force so the passenger stops sooner"], "a": 2, "why": "The passenger goes from moving to stopped either way, so the change in momentum and the impulse are the same. The airbag spreads that impulse over a longer time, and F = Δp / Δt gets smaller.", "trap": "Saying the airbag reduces the impulse or the momentum change.", "obj": "M3"}, {"q": "Two identical carts roll toward each other at the same speed. What is the total momentum of the two-cart system?", "c": ["Twice the momentum of one cart", "Zero", "The momentum of one cart", "It cannot be determined"], "a": 1, "why": "Momentum is a vector. The carts have equal sizes of momentum in opposite directions, so the total is zero.", "trap": "Adding momenta without signs.", "obj": "M1"}, {"q": "Two clay balls collide and stick together. Which statement is correct?", "c": ["Momentum and kinetic energy are both conserved", "Momentum is conserved; kinetic energy is not", "Kinetic energy is conserved; momentum is not", "Neither is conserved"], "a": 1, "why": "Momentum is conserved in every collision with no outside net force. In an inelastic collision some kinetic energy becomes thermal energy, sound, and deformation.", "trap": "Assuming that if momentum is conserved, kinetic energy must be too.", "obj": "M5"}, {"q": "A 2.0 kg cart moving at 3.0 m/s hits a 1.0 kg cart at rest. They stick together. What is their speed afterward?", "c": ["1.0 m/s", "1.5 m/s", "2.0 m/s", "3.0 m/s"], "a": 2, "why": "Momentum before = 2.0 × 3.0 = 6.0 kg·m/s. After, the mass is 3.0 kg: v' = 6.0 / 3.0 = 2.0 m/s.", "trap": "Averaging the two speeds (1.5 m/s) or forgetting to add the masses.", "obj": "M4"}, {"q": "A car doubles its speed. What happens to its momentum and its kinetic energy?", "c": ["Both double", "Momentum doubles; kinetic energy is four times as large", "Momentum is four times as large; kinetic energy doubles", "Both are four times as large"], "a": 1, "why": "p = m·v depends on v, so it doubles. KE = ½·m·v² depends on v squared, so it becomes 2² = 4 times as large.", "trap": "Treating momentum and kinetic energy as the same quantity.", "obj": "M5"}, {"q": "A 0.50 kg ball hits a wall at 4.0 m/s and bounces straight back at 4.0 m/s. What is the size of its change in momentum?", "c": ["0 kg·m/s", "2.0 kg·m/s", "4.0 kg·m/s", "8.0 kg·m/s"], "a": 2, "why": "Δp = m·(v_f - v_i) = 0.50 × (-4.0 - 4.0) = -4.0 kg·m/s. The direction reversed, so the velocity changed by 8.0 m/s.", "trap": "Subtracting the speeds (4.0 - 4.0 = 0) and ignoring direction.", "obj": "M2"}, {"q": "A 60 kg skater and a 40 kg skater push off each other from rest. The 40 kg skater moves away at 3.0 m/s. How fast does the 60 kg skater move?", "c": ["2.0 m/s in the opposite direction", "3.0 m/s in the opposite direction", "4.5 m/s in the opposite direction", "2.0 m/s in the same direction"], "a": 0, "why": "Total momentum starts at zero and stays zero: 40 × 3.0 = 60 × v, so v = 2.0 m/s the other way.", "trap": "Thinking both skaters must have the same speed because the forces are equal.", "obj": "M4"}, {"q": "Which has more momentum: a 1000 kg car rolling at 1 m/s, or a 1 kg ball moving at 500 m/s?", "c": ["The ball, because it is much faster", "The car", "They have equal momentum", "Neither has momentum"], "a": 1, "why": "Car: 1000 × 1 = 1000 kg·m/s. Ball: 1 × 500 = 500 kg·m/s. Momentum depends on mass as well as speed.", "trap": "Judging momentum by speed alone.", "obj": "M1"}]}, {"id": "05-work-energy", "title": "Work and Energy", "short": "Work & Energy", "objectives": {"E1": "Calculate the work done by a force at any angle and identify situations where the work is zero or negative.", "E2": "Calculate kinetic energy and apply the work-energy theorem.", "E3": "Calculate gravitational and elastic potential energy.", "E4": "Apply conservation of energy, with and without friction, to predict speeds and heights, using energy bar charts as a model.", "E5": "Calculate power and distinguish it from work and energy.", "E6": "Design, build, and refine a device that converts one form of energy into another."}, "questions": [{"q": "A weightlifter holds a 1000 N barbell motionless above her head for 5 s. How much work does she do on the barbell during those 5 s?", "c": ["5000 J", "1000 J", "200 J", "0 J"], "a": 3, "why": "Work requires a displacement: W = F·d. The barbell does not move, so d = 0 and no work is done on it, even though her muscles use energy.", "trap": "Equating effort or tiredness with work.", "obj": "E1"}, {"q": "A waiter carries a tray across a level room at constant velocity. How much work does the upward force of his hand do on the tray?", "c": ["Zero, because the force is perpendicular to the motion", "Force × distance walked", "Weight × height of the tray", "It depends on how fast he walks"], "a": 0, "why": "The force is vertical and the displacement is horizontal. W = F·d·cos 90° = 0.", "trap": "Multiplying any force by any distance without checking directions.", "obj": "E1"}, {"q": "A car's speed doubles from 30 mph to 60 mph. With the same braking force, how does its stopping distance change?", "c": ["It stays the same", "It doubles", "It is four times as long", "It is eight times as long"], "a": 2, "why": "KE = ½·m·v², so doubling v gives four times the kinetic energy. The brakes remove energy as force × distance, so with the same force they need four times the distance.", "trap": "Assuming kinetic energy and stopping distance grow in step with speed.", "obj": "E2"}, {"q": "Two frictionless slides start at the same height. One is steep and short; the other is gentle and long. A child starts from rest on each. How do the speeds at the bottom compare?", "c": ["Faster on the steep slide", "Faster on the long slide", "The same on both", "It depends on the child's mass"], "a": 2, "why": "The same height means the same loss of potential energy and the same gain of kinetic energy: v = √(2gh). The steep slide only gets there sooner.", "trap": "Thinking a steeper path gives a higher final speed.", "obj": "E4"}, {"q": "A box slides across a rough floor and stops. What happened to its kinetic energy?", "c": ["It was destroyed", "It became gravitational potential energy", "It became thermal energy", "It is still in the box as kinetic energy"], "a": 2, "why": "Friction did negative work on the box and changed its kinetic energy into thermal energy, warming the box and floor slightly. Energy is never destroyed.", "trap": "Saying energy is 'used up' or 'lost'.", "obj": "E4"}, {"q": "Two students with the same mass climb the same flight of stairs. Ana takes 5 s and Ben takes 10 s. Which statement is correct?", "c": ["Ana does more work and has more power", "They do the same work; Ana has more power", "They do the same work and have the same power", "Ben does more work; Ana has more power"], "a": 1, "why": "Work against gravity is m·g·h, the same for both. Power is work divided by time, so Ana's power is twice Ben's.", "trap": "Using work and power as the same thing.", "obj": "E5"}, {"q": "A pendulum swings back and forth. Where is its speed greatest?", "c": ["At the highest points of the swing", "At the lowest point of the swing", "Halfway between the highest and lowest points", "The speed is the same everywhere"], "a": 1, "why": "At the lowest point the potential energy is smallest, so the kinetic energy and the speed are greatest. At the highest points the pendulum stops for an instant.", "trap": "Mixing up where potential energy and kinetic energy are greatest.", "obj": "E4"}, {"q": "A roller coaster car starts from rest at the top of a 20 m hill. Ignoring friction, what is its speed at the bottom? (g = 9.8 m/s²)", "c": ["14 m/s", "19.8 m/s", "196 m/s", "It depends on the mass of the car"], "a": 1, "why": "m·g·h = ½·m·v², so v = √(2gh) = √(2 × 9.8 × 20) = √392 = 19.8 m/s. The mass cancels.", "trap": "Forgetting the 2, forgetting the square root, or thinking a heavier car goes faster.", "obj": "E4"}, {"q": "A ball is dropped from rest at a height h. When it has fallen halfway (to h/2), how do its kinetic and potential energies compare? Ignore air resistance.", "c": ["Kinetic energy equals potential energy", "Kinetic energy is one quarter of the total", "Its speed is half of its final speed", "It still has no kinetic energy"], "a": 0, "why": "At half the height, half of the potential energy has become kinetic energy, so they are equal. The speed is about 71% of the final speed, not 50%, because KE depends on v squared.", "trap": "Assuming half the height means half the speed.", "obj": "E3"}, {"q": "How much work is needed to lift a 10 kg box straight up 2.0 m at constant speed? (g = 9.8 m/s²)", "c": ["20 J", "98 J", "196 J", "5.0 J"], "a": 2, "why": "The lifting force equals the weight: 10 × 9.8 = 98 N. W = F·d = 98 × 2.0 = 196 J.", "trap": "Multiplying mass by distance (20 J) and forgetting to change kilograms into newtons.", "obj": "E1"}]}];
+const KEYS = ["A", "B", "C", "D"];
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("physics-quiz-best") || "{}"); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem("physics-quiz-best", JSON.stringify(v)); } catch (e) {} },
+};
+let best = store.get();
+let S = null; // { u, order:[question indexes], pos, results:{qi:bool}, picks:{qi:choice}, shuffles:{qi:[...]}, retry }
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function start(u, only) {
+  const qs = UNITS[u].questions;
+  const order = only || qs.map((_, i) => i);
+  S = { u, order, pos: 0, results: {}, picks: {}, shuffles: {}, retry: !!only };
+  order.forEach((qi) => { S.shuffles[qi] = shuffle(qs[qi].c.map((_, i) => i)); });
+  render();
+}
+
+function renderTabs() {
+  const tabs = document.getElementById("tabs"); tabs.textContent = "";
+  UNITS.forEach((unit, i) => {
+    const b = el("button", "tab"); b.type = "button"; b.id = "tab-" + unit.id; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(i === S.u));
+    b.append(el("span", null, unit.short));
+    if (best[unit.id] != null) b.append(el("span", "best", best[unit.id] + "/" + unit.questions.length));
+    b.addEventListener("click", () => start(i));
+    tabs.append(b);
+  });
+}
+
+function renderMarks(done) {
+  const m = document.getElementById("marks"); m.textContent = "";
+  S.order.forEach((qi, i) => {
+    const d = el("span", "mark");
+    if (qi in S.results) d.classList.add(S.results[qi] ? "ok" : "no"); else if (i === S.pos && !done) d.classList.add("now");
+    m.append(d);
+  });
+  const right = Object.values(S.results).filter(Boolean).length;
+  m.append(el("span", "count", right + " correct of " + Object.keys(S.results).length + " answered"));
+}
+
+function render() {
+  renderTabs();
+  const card = document.getElementById("card"); card.textContent = "";
+  const unit = UNITS[S.u];
+  if (S.pos >= S.order.length) return renderResults(card, unit);
+  renderMarks(false);
+  const qi = S.order[S.pos], q = unit.questions[qi], answered = qi in S.results;
+  card.append(el("div", "eyebrow", unit.title + " · Question " + (S.pos + 1) + " of " + S.order.length + (S.retry ? " · retry" : "")));
+  card.append(el("h2", "stem", q.q));
+  const list = el("div", "choices");
+  S.shuffles[qi].forEach((ci, k) => {
+    const b = el("button", "choice"); b.type = "button"; b.id = "choice-" + k;
+    b.append(el("span", "key", KEYS[k]), el("span", null, q.c[ci]));
+    if (answered) {
+      b.disabled = true;
+      if (ci === q.a) { b.classList.add("right"); b.append(el("span", "tag", "Correct answer")); }
+      else if (ci === S.picks[qi]) { b.classList.add("wrong"); b.append(el("span", "tag", "Your answer")); }
+    } else b.addEventListener("click", () => { S.picks[qi] = ci; S.results[qi] = ci === q.a; render(); });
+    list.append(b);
+  });
+  card.append(list);
+  if (answered) {
+    const fb = el("div", "feedback");
+    fb.append(el("p", "verdict " + (S.results[qi] ? "ok" : "no"), S.results[qi] ? "Correct." : "Not quite."));
+    fb.append(el("p", "why", q.why));
+    const trap = el("p", "trap"); trap.append(el("b", null, "The trap: "), document.createTextNode(q.trap));
+    fb.append(trap);
+    card.append(fb);
+    const next = el("button", "btn", S.pos + 1 < S.order.length ? "Next question" : "See results"); next.type = "button"; next.id = "next";
+    next.addEventListener("click", () => { S.pos++; render(); });
+    const row = el("div", "actions"); row.append(next); card.append(row);
+    next.focus();
+  }
+}
+
+function renderResults(card, unit) {
+  renderMarks(true);
+  const total = S.order.length, right = S.order.filter((qi) => S.results[qi]).length;
+  if (!S.retry) { best[unit.id] = Math.max(best[unit.id] || 0, right); store.set(best); renderTabs(); }
+  card.append(el("div", "eyebrow", unit.title + (S.retry ? " · retry results" : " · results")));
+  const score = el("p", "score", right + " "); score.append(el("small", null, "of " + total + " correct")); card.append(score);
+  const pass = right / total >= 0.8;
+  card.append(el("p", "why", S.retry
+    ? (right === total ? "You fixed every question you missed. Run the full quiz again tomorrow to check that it stuck." : "Some of these are still catching you. Reread the explanations, review that part of your Cornell notes, and retry.")
+    : (pass ? "Mastery mark reached (8 of 10 or better). Record it in your progress tracker." : "Below the 8 of 10 mastery mark. Review the objectives below in your Cornell notes, then retry the questions you missed.")));
+  const missed = S.order.filter((qi) => !S.results[qi]);
+  if (missed.length) {
+    card.append(el("div", "eyebrow", "Objectives to review"));
+    const ul = el("ul", "missed"), seen = new Set();
+    missed.forEach((qi) => { const o = unit.questions[qi].obj; if (seen.has(o)) return; seen.add(o);
+      const li = el("li"); li.append(el("b", null, o + " "), document.createTextNode(unit.objectives[o] || "")); ul.append(li); });
+    card.append(ul);
+  }
+  const row = el("div", "actions");
+  if (missed.length) { const r = el("button", "btn", "Retry missed (" + missed.length + ")"); r.type = "button"; r.id = "retry"; r.addEventListener("click", () => start(S.u, missed)); row.append(r); }
+  const again = el("button", "btn ghost", "Restart this unit"); again.type = "button"; again.id = "restart"; again.addEventListener("click", () => start(S.u)); row.append(again);
+  if (S.u + 1 < UNITS.length) { const n = el("button", "btn ghost", "Next unit: " + UNITS[S.u + 1].short); n.type = "button"; n.id = "next-unit"; n.addEventListener("click", () => start(S.u + 1)); row.append(n); }
+  card.append(row);
+}
+
+start(0);
+</script>
+
+</body>
+</html>

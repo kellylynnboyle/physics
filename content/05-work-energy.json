@@ -1,0 +1,571 @@
+{
+  "id": "05-work-energy",
+  "num": 5,
+  "title": "Work and Energy",
+  "short": "Work & Energy",
+  "subtitle": "Physics | Semester 1, Unit 5 | Work, kinetic and potential energy, conservation of energy, power",
+  "weeks": "Weeks 15-18",
+  "ngss": [
+    [
+      "HS-PS3-1",
+      "Create a computational model to calculate the change in the energy of one component in a system when the change in energy of the other component(s) and energy flows in and out of the system are known."
+    ],
+    [
+      "HS-PS3-2",
+      "Develop and use models to illustrate that energy at the macroscopic scale can be accounted for as a combination of energy associated with the motions of particles (objects) and energy associated with the relative position of particles (objects)."
+    ],
+    [
+      "HS-PS3-3",
+      "Design, build, and refine a device that works within given constraints to convert one form of energy into another form of energy."
+    ],
+    [
+      "CCC: Energy and matter",
+      "Energy cannot be created or destroyed; it only moves between objects or changes form."
+    ]
+  ],
+  "targets": [
+    "I can calculate the work done by a force, including when no work is done.",
+    "I can calculate kinetic energy and use the work-energy theorem.",
+    "I can calculate gravitational and elastic potential energy.",
+    "I can use conservation of energy to find a speed or a height.",
+    "I can account for energy changed to thermal energy by friction.",
+    "I can calculate power."
+  ],
+  "essential": "Where does energy go, and how can tracking it let us predict motion?",
+  "concepts": [
+    "Work W = F·d·cos θ (joules); zero work when there is no displacement or the force is perpendicular to the motion",
+    "Kinetic energy KE = ½·m·v²; work-energy theorem W_net = ΔKE",
+    "Gravitational potential energy PE = m·g·h; elastic potential energy PE = ½·k·x²",
+    "Conservation of mechanical energy when friction is negligible",
+    "Friction and air resistance change mechanical energy into thermal energy; total energy is still conserved",
+    "Power P = W / t (watts)",
+    "Energy bar charts as a model of a system (supports HS-PS3-1 and HS-PS3-2)"
+  ],
+  "sections": [
+    {
+      "t": "1. Work",
+      "rows": [
+        [
+          "What is work in physics, and what is its unit?",
+          [
+            "**Work** is done when a force moves an object through a displacement:  **W = F·d·cos θ**, where θ is the angle between the force and the displacement.",
+            "Unit: the **joule (J)**. 1 J = 1 N·m. Work is a scalar.",
+            "Worked example: you push a crate with 50 N for 4.0 m in the direction of the push. W = 50 × 4.0 = **200 J**."
+          ]
+        ],
+        [
+          "When is the work done by a force zero?",
+          [
+            "(1) **No displacement:** holding a heavy box still does no work on the box, even though you get tired.",
+            "(2) **Force perpendicular to the motion:** carrying a box across a level floor at constant speed. The upward force is at 90° to the motion, and cos 90° = 0."
+          ]
+        ],
+        [
+          "A sled is pulled 5.0 m with a 100 N rope angled 60° above the ground. How much work does the rope do?",
+          [
+            "Only the part of the force along the motion does work.",
+            "W = F·d·cos θ = 100 × 5.0 × cos 60° = 100 × 5.0 × 0.50 = **250 J**."
+          ]
+        ],
+        [
+          "When is work negative?",
+          [
+            "When the force points **opposite** to the motion (θ = 180°). **Friction** does negative work and removes kinetic energy from the object.",
+            "On a force-displacement graph, the **area under the line** is the work."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics H.1",
+          "Calculate work"
+        ],
+        [
+          "Physics H (New!)",
+          "Calculate work from force-displacement graphs"
+        ],
+        [
+          "Grade 8 KK.6",
+          "Abbreviate force, energy, and electricity units"
+        ]
+      ]
+    },
+    {
+      "t": "2. Kinetic Energy and the Work-Energy Theorem",
+      "rows": [
+        [
+          "What is kinetic energy?",
+          [
+            "**Kinetic energy (KE)** is energy of motion:  **KE = ½·m·v²**. Unit: J.",
+            "Worked example: a 1000 kg car at 20 m/s has KE = ½ × 1000 × 20² = **200,000 J**."
+          ]
+        ],
+        [
+          "What happens to kinetic energy when speed doubles?",
+          [
+            "It becomes **four times** as large, because of v².",
+            "The same car at 40 m/s has KE = ½ × 1000 × 40² = **800,000 J**. The brakes must remove four times the energy, so the stopping distance is about four times as long."
+          ]
+        ],
+        [
+          "What does the work-energy theorem say?",
+          [
+            "**W_net = ΔKE = KE_final - KE_initial.** Net work done on an object equals its change in kinetic energy.",
+            "Worked example: a 2.0 kg cart starts at rest and a net force of 10 N pushes it 4.0 m. W_net = 10 × 4.0 = 40 J = ½ × 2.0 × v², so v² = 40 and v = **6.3 m/s**."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Grade 8 J.2",
+          "Use tables and graphs to identify patterns about kinetic energy"
+        ]
+      ],
+      "ixlNote": "Also use the Physics Classroom Concept Builders 'Work' and 'Energy Ranking Tasks'."
+    },
+    {
+      "t": "3. Potential Energy",
+      "rows": [
+        [
+          "What is gravitational potential energy?",
+          [
+            "Energy stored because of an object's **height**:  **PE = m·g·h**. Unit: J.",
+            "Worked example: a 2.0 kg book on a shelf 5.0 m above the floor has PE = 2.0 × 9.8 × 5.0 = **98 J** relative to the floor."
+          ]
+        ],
+        [
+          "Does it matter where I choose h = 0?",
+          [
+            "**No.** You may pick any reference level. Only **changes** in potential energy matter, and those are the same for any choice.",
+            "Pick the lowest point in the problem so that every height is positive."
+          ]
+        ],
+        [
+          "What is elastic potential energy?",
+          [
+            "Energy stored in a stretched or compressed spring:  **PE = ½·k·x²**, where k is the spring constant (N/m) and x is the stretch or compression (m).",
+            "Hooke's law gives the spring force:  F = k·x.",
+            "Worked example: a spring with k = 200 N/m is compressed 0.10 m. PE = ½ × 200 × 0.10² = **1.0 J**."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Grade 8 J.1",
+          "Identify changes in gravitational potential energy"
+        ],
+        [
+          "Physics K.1",
+          "Hooke's law"
+        ]
+      ]
+    },
+    {
+      "t": "4. Conservation of Energy",
+      "rows": [
+        [
+          "What does the law of conservation of energy say?",
+          [
+            "Energy is never created or destroyed. It is **transferred** between objects or **transformed** from one form to another. The total for a closed system stays the same.",
+            "With no friction or air resistance, **mechanical energy** is conserved:  **KE_i + PE_i = KE_f + PE_f**."
+          ]
+        ],
+        [
+          "A roller coaster car starts from rest at the top of a 20 m hill. Ignoring friction, how fast is it moving at the bottom?",
+          [
+            "Top: all PE. Bottom: all KE.  m·g·h = ½·m·v². The mass cancels.",
+            "v = √(2·g·h) = √(2 × 9.8 × 20) = √392 = **19.8 m/s**.",
+            "Sense check: the answer does not depend on the car's mass or on the shape of the track, only on the height."
+          ]
+        ],
+        [
+          "Where is a pendulum fastest, and where is its potential energy greatest?",
+          [
+            "**Fastest at the bottom** (all KE, least PE). **PE is greatest at the highest points**, where it stops for an instant (KE = 0).",
+            "Halfway down in height, the energy is half PE and half KE. The speed is **not** half the bottom speed."
+          ]
+        ],
+        [
+          "A 2.0 kg block starts from rest 5.0 m up a rough ramp and reaches the bottom at 8.0 m/s. How much energy became thermal energy?",
+          [
+            "Start: PE = 2.0 × 9.8 × 5.0 = 98 J, KE = 0. End: KE = ½ × 2.0 × 8.0² = 64 J, PE = 0.",
+            "Thermal energy = 98 - 64 = **34 J**.",
+            "The energy is not lost. Friction changed it into **thermal energy** (the block and ramp get slightly warmer). Total energy is still 98 J."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics H.2",
+          "Conservation of mechanical energy"
+        ],
+        [
+          "Grade 8 J.3",
+          "Explore energy transformations: roller coaster ride"
+        ],
+        [
+          "Grade 8 J.4",
+          "Explore energy transformations: bike ride"
+        ]
+      ]
+    },
+    {
+      "t": "5. Power",
+      "rows": [
+        [
+          "What is power, and what is its unit?",
+          [
+            "**Power** is the rate of doing work or transferring energy:  **P = W / t**.",
+            "Unit: the **watt (W)**. 1 W = 1 J/s. (1 horsepower is about 746 W.)"
+          ]
+        ],
+        [
+          "A 60 kg student climbs a 3.0 m high staircase in 4.0 s. What is the student's power?",
+          [
+            "Work against gravity: W = m·g·h = 60 × 9.8 × 3.0 = **1764 J**.",
+            "P = W / t = 1764 / 4.0 = **441 W**.",
+            "Walking up in 8.0 s does the **same work** (1764 J) with half the power (220 W)."
+          ]
+        ],
+        [
+          "If two people do the same work, who has more power?",
+          [
+            "The one who does it in **less time**. The work is the same; only the rate differs."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics H.1",
+          "Calculate work (used in power problems)"
+        ]
+      ],
+      "ixlNote": "No IXL Physics skill is dedicated to power. Use the lesson on power in the Physics Classroom Work, Energy, and Power tutorial."
+    },
+    {
+      "t": "6. Labs and Measurement",
+      "rows": [
+        [
+          "In the energy-of-a-cart-on-a-ramp lab (or pendulum lab), what is compared?",
+          [
+            "Measure the release height h and the speed v at the bottom (photogate or motion sensor).",
+            "Compare **PE at the top (m·g·h)** with **KE at the bottom (½·m·v²)**.",
+            "**Independent variable:** release height. **Dependent variable:** speed at the bottom.",
+            "Percent of energy changed to thermal energy = (PE - KE) / PE × 100%."
+          ]
+        ],
+        [
+          "In the stair-climb power lab, what do I measure?",
+          [
+            "Your mass (or weight), the vertical height of the stairs, and the time to climb.",
+            "P = m·g·h / t. Use the **vertical height**, not the length of the staircase."
+          ]
+        ],
+        [
+          "What does the energy-conversion device project (NGSS HS-PS3-3) require?",
+          [
+            "Build a device that converts one form of energy into another within given constraints (for example a rubber-band car, a mousetrap car, or a marble roller coaster).",
+            "Draw an **energy bar chart** for the start and the end, measure the output, and **refine** the design to waste less energy as thermal energy."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics A.2",
+          "Identify independent and dependent variables"
+        ],
+        [
+          "Physics A.4",
+          "Identify questions that can be investigated with a set of materials"
+        ],
+        [
+          "Physics B.4",
+          "Calculations with significant figures"
+        ]
+      ]
+    }
+  ],
+  "mnemonics": [
+    [
+      "Work = force × distance in the direction of the force",
+      "Deciding whether work is done. No motion, or force at 90° to the motion, means zero work."
+    ],
+    [
+      "KE = ½·m·v²: double the speed, four times the energy",
+      "Any question comparing speeds, stopping distances, or crash damage."
+    ],
+    [
+      "Energy before = energy after (include thermal energy when there is friction)",
+      "Every conservation of energy problem."
+    ],
+    [
+      "LOL chart: energy bars before, the system in the circle, energy bars after",
+      "Organizing an energy problem before writing the equation."
+    ],
+    [
+      "Power is how fast: watts = joules per second",
+      "Telling power apart from work or energy."
+    ]
+  ],
+  "summary": "Work is how energy is transferred by a force acting through a distance. Doing net work on an object changes its kinetic energy. Energy can be stored as gravitational potential energy (height) or elastic potential energy (springs) and returned as motion. In any process the total energy is conserved: without friction, kinetic plus potential energy stays constant, and with friction the missing mechanical energy shows up as thermal energy. Power measures how quickly the energy is transferred.",
+  "visuals": [
+    {
+      "fig": "e_work",
+      "caption": "A force pulling at an angle: only the component along the displacement does work.",
+      "rule": "W = F·d·cos θ"
+    },
+    {
+      "fig": "e_fd",
+      "caption": "Force-displacement graph: the shaded area under the line is the work done.",
+      "rule": "area = W = F·d"
+    },
+    {
+      "fig": "e_bars",
+      "caption": "Energy bar charts for a roller coaster with no friction: the total height of the bars is the same at every point.",
+      "rule": "KE + PE = constant"
+    },
+    {
+      "fig": "e_therm",
+      "caption": "Energy bar charts for a block sliding down a rough ramp: some of the starting energy ends as thermal energy.",
+      "rule": "PE_i = KE_f + E_thermal"
+    }
+  ],
+  "noIxl": "Kinetic energy calculations, the work-energy theorem, and power have no dedicated IXL Physics skill. Use the Physics Classroom Concept Builders: Name That Energy, What's Up (and Down) with KE and PE?, Energy Ranking Tasks, Work, Energy Analysis 2.",
+  "objectives": [
+    [
+      "E1",
+      "Calculate the work done by a force at any angle and identify situations where the work is zero or negative.",
+      "SEP 5"
+    ],
+    [
+      "E2",
+      "Calculate kinetic energy and apply the work-energy theorem.",
+      "HS-PS3-1; SEP 5"
+    ],
+    [
+      "E3",
+      "Calculate gravitational and elastic potential energy.",
+      "HS-PS3-2"
+    ],
+    [
+      "E4",
+      "Apply conservation of energy, with and without friction, to predict speeds and heights, using energy bar charts as a model.",
+      "HS-PS3-1; HS-PS3-2; SEP 2"
+    ],
+    [
+      "E5",
+      "Calculate power and distinguish it from work and energy.",
+      "SEP 5"
+    ],
+    [
+      "E6",
+      "Design, build, and refine a device that converts one form of energy into another.",
+      "HS-PS3-3; HS-ETS1-2"
+    ]
+  ],
+  "resources": [
+    [
+      "The Physics Classroom: Work, Energy, and Power tutorial",
+      "https://www.physicsclassroom.com/class/energy",
+      "Reading for work, the energy forms, conservation, and power."
+    ],
+    [
+      "The Physics Classroom: Concept Builders (Work and Energy)",
+      "https://www.physicsclassroom.com/Concept-Builder/Work-and-Energy",
+      "Self-checking practice on work, energy bar charts, and energy analysis."
+    ],
+    [
+      "PhET simulation: Energy Skate Park: Basics",
+      "https://phet.colorado.edu/en/simulations/energy-skate-park-basics",
+      "Watch live energy bar charts as a skater moves; switch friction on and off."
+    ],
+    [
+      "Khan Academy: High School Physics",
+      "https://www.khanacademy.org/science/highschool-physics",
+      "Video lessons and mastery practice; open the unit that matches this topic."
+    ],
+    [
+      "OpenStax High School Physics, Chapter 9",
+      "https://openstax.org/details/books/physics",
+      "Work, Energy, and Simple Machines."
+    ],
+    [
+      "IXL Physics, section H; Grade 8 science, section J",
+      "https://www.ixl.com/science/physics",
+      "Work and energy skill practice; goal is SmartScore 80+."
+    ]
+  ],
+  "practice": [
+    [
+      "How much work is done lifting a 10 kg box straight up 2.0 m at constant speed?",
+      "W = m·g·h = 10 × 9.8 × 2.0 = 196 J."
+    ],
+    [
+      "A 40 N force pulls a wagon 6.0 m. The handle is 30° above horizontal. How much work is done?",
+      "W = 40 × 6.0 × cos 30° = 208 J."
+    ],
+    [
+      "What is the kinetic energy of a 0.145 kg baseball moving at 40 m/s?",
+      "KE = ½ × 0.145 × 1600 = 116 J."
+    ],
+    [
+      "A 1500 kg car moving at 20 m/s brakes to a stop. How much work do the brakes do, and what is the stopping distance if the braking force is 7500 N?",
+      "W = -½ × 1500 × 400 = -300,000 J; d = 300,000 / 7500 = 40 m."
+    ],
+    [
+      "A 0.50 kg ball is dropped from 10 m. Ignoring air resistance, find its speed just before it hits the ground.",
+      "v = √(2 × 9.8 × 10) = √196 = 14 m/s."
+    ],
+    [
+      "A 50 kg skier starts from rest at the top of a 30 m high slope and reaches the bottom at 20 m/s. How much energy became thermal energy?",
+      "PE = 50 × 9.8 × 30 = 14,700 J; KE = ½ × 50 × 400 = 10,000 J; thermal = 4700 J."
+    ],
+    [
+      "A spring with k = 400 N/m is compressed 0.20 m. How much energy does it store?",
+      "PE = ½ × 400 × 0.04 = 8.0 J."
+    ],
+    [
+      "A motor lifts a 200 kg load 15 m in 10 s. What is its power?",
+      "W = 200 × 9.8 × 15 = 29,400 J; P = 2940 W."
+    ]
+  ],
+  "realworld": [
+    "Roller coasters: the first hill is the tallest because friction keeps turning mechanical energy into thermal energy.",
+    "Speeding and stopping distance: kinetic energy grows with the square of speed, so a little extra speed needs a lot more road.",
+    "Hydroelectric dams convert the gravitational potential energy of water into electrical energy.",
+    "Regenerative braking in electric cars turns kinetic energy back into stored energy instead of heat.",
+    "Appliance ratings: a 1500 W kettle transfers 1500 J every second; your electric bill counts kilowatt-hours of energy."
+  ],
+  "quiz": [
+    {
+      "q": "A weightlifter holds a 1000 N barbell motionless above her head for 5 s. How much work does she do on the barbell during those 5 s?",
+      "c": [
+        "5000 J",
+        "1000 J",
+        "200 J",
+        "0 J"
+      ],
+      "a": 3,
+      "why": "Work requires a displacement: W = F·d. The barbell does not move, so d = 0 and no work is done on it, even though her muscles use energy.",
+      "trap": "Equating effort or tiredness with work.",
+      "obj": "E1"
+    },
+    {
+      "q": "A waiter carries a tray across a level room at constant velocity. How much work does the upward force of his hand do on the tray?",
+      "c": [
+        "Zero, because the force is perpendicular to the motion",
+        "Force × distance walked",
+        "Weight × height of the tray",
+        "It depends on how fast he walks"
+      ],
+      "a": 0,
+      "why": "The force is vertical and the displacement is horizontal. W = F·d·cos 90° = 0.",
+      "trap": "Multiplying any force by any distance without checking directions.",
+      "obj": "E1"
+    },
+    {
+      "q": "A car's speed doubles from 30 mph to 60 mph. With the same braking force, how does its stopping distance change?",
+      "c": [
+        "It stays the same",
+        "It doubles",
+        "It is four times as long",
+        "It is eight times as long"
+      ],
+      "a": 2,
+      "why": "KE = ½·m·v², so doubling v gives four times the kinetic energy. The brakes remove energy as force × distance, so with the same force they need four times the distance.",
+      "trap": "Assuming kinetic energy and stopping distance grow in step with speed.",
+      "obj": "E2"
+    },
+    {
+      "q": "Two frictionless slides start at the same height. One is steep and short; the other is gentle and long. A child starts from rest on each. How do the speeds at the bottom compare?",
+      "c": [
+        "Faster on the steep slide",
+        "Faster on the long slide",
+        "The same on both",
+        "It depends on the child's mass"
+      ],
+      "a": 2,
+      "why": "The same height means the same loss of potential energy and the same gain of kinetic energy: v = √(2gh). The steep slide only gets there sooner.",
+      "trap": "Thinking a steeper path gives a higher final speed.",
+      "obj": "E4"
+    },
+    {
+      "q": "A box slides across a rough floor and stops. What happened to its kinetic energy?",
+      "c": [
+        "It was destroyed",
+        "It became gravitational potential energy",
+        "It became thermal energy",
+        "It is still in the box as kinetic energy"
+      ],
+      "a": 2,
+      "why": "Friction did negative work on the box and changed its kinetic energy into thermal energy, warming the box and floor slightly. Energy is never destroyed.",
+      "trap": "Saying energy is 'used up' or 'lost'.",
+      "obj": "E4"
+    },
+    {
+      "q": "Two students with the same mass climb the same flight of stairs. Ana takes 5 s and Ben takes 10 s. Which statement is correct?",
+      "c": [
+        "Ana does more work and has more power",
+        "They do the same work; Ana has more power",
+        "They do the same work and have the same power",
+        "Ben does more work; Ana has more power"
+      ],
+      "a": 1,
+      "why": "Work against gravity is m·g·h, the same for both. Power is work divided by time, so Ana's power is twice Ben's.",
+      "trap": "Using work and power as the same thing.",
+      "obj": "E5"
+    },
+    {
+      "q": "A pendulum swings back and forth. Where is its speed greatest?",
+      "c": [
+        "At the highest points of the swing",
+        "At the lowest point of the swing",
+        "Halfway between the highest and lowest points",
+        "The speed is the same everywhere"
+      ],
+      "a": 1,
+      "why": "At the lowest point the potential energy is smallest, so the kinetic energy and the speed are greatest. At the highest points the pendulum stops for an instant.",
+      "trap": "Mixing up where potential energy and kinetic energy are greatest.",
+      "obj": "E4"
+    },
+    {
+      "q": "A roller coaster car starts from rest at the top of a 20 m hill. Ignoring friction, what is its speed at the bottom? (g = 9.8 m/s²)",
+      "c": [
+        "14 m/s",
+        "19.8 m/s",
+        "196 m/s",
+        "It depends on the mass of the car"
+      ],
+      "a": 1,
+      "why": "m·g·h = ½·m·v², so v = √(2gh) = √(2 × 9.8 × 20) = √392 = 19.8 m/s. The mass cancels.",
+      "trap": "Forgetting the 2, forgetting the square root, or thinking a heavier car goes faster.",
+      "obj": "E4"
+    },
+    {
+      "q": "A ball is dropped from rest at a height h. When it has fallen halfway (to h/2), how do its kinetic and potential energies compare? Ignore air resistance.",
+      "c": [
+        "Kinetic energy equals potential energy",
+        "Kinetic energy is one quarter of the total",
+        "Its speed is half of its final speed",
+        "It still has no kinetic energy"
+      ],
+      "a": 0,
+      "why": "At half the height, half of the potential energy has become kinetic energy, so they are equal. The speed is about 71% of the final speed, not 50%, because KE depends on v squared.",
+      "trap": "Assuming half the height means half the speed.",
+      "obj": "E3"
+    },
+    {
+      "q": "How much work is needed to lift a 10 kg box straight up 2.0 m at constant speed? (g = 9.8 m/s²)",
+      "c": [
+        "20 J",
+        "98 J",
+        "196 J",
+        "5.0 J"
+      ],
+      "a": 2,
+      "why": "The lifting force equals the weight: 10 × 9.8 = 98 N. W = F·d = 98 × 2.0 = 196 J.",
+      "trap": "Multiplying mass by distance (20 J) and forgetting to change kilograms into newtons.",
+      "obj": "E1"
+    }
+  ]
+}

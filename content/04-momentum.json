@@ -1,0 +1,551 @@
+{
+  "id": "04-momentum",
+  "num": 4,
+  "title": "Momentum",
+  "short": "Momentum",
+  "subtitle": "Physics | Semester 1, Unit 4 | Momentum, impulse, collisions, conservation of momentum",
+  "weeks": "Weeks 12-14",
+  "ngss": [
+    [
+      "HS-PS2-2",
+      "Use mathematical representations to support the claim that the total momentum of a system of objects is conserved when there is no net force on the system."
+    ],
+    [
+      "HS-PS2-3",
+      "Apply scientific and engineering ideas to design, evaluate, and refine a device that minimizes the force on a macroscopic object during a collision."
+    ],
+    [
+      "SEP 5 / SEP 6",
+      "Using mathematics; constructing explanations and designing solutions (egg-drop or crumple-zone design)."
+    ],
+    [
+      "CCC: Systems and system models",
+      "Defining the system decides whether momentum is conserved."
+    ]
+  ],
+  "targets": [
+    "I can calculate momentum and treat it as a vector.",
+    "I can use the impulse-momentum theorem, F·Δt = Δp.",
+    "I can explain how increasing collision time reduces force.",
+    "I can use conservation of momentum to solve collision and explosion problems.",
+    "I can tell elastic from inelastic collisions.",
+    "I can design and test a device that reduces the force in a collision."
+  ],
+  "essential": "Why are some collisions more damaging than others, and what stays the same in every collision?",
+  "concepts": [
+    "Momentum p = m·v (vector, kg·m/s)",
+    "Impulse J = F·Δt = Δp (impulse-momentum theorem)",
+    "Same impulse, longer time, smaller force (airbags, crumple zones, bending knees)",
+    "Law of conservation of momentum for an isolated system",
+    "Collision types: elastic, inelastic, perfectly inelastic; explosions and recoil",
+    "Momentum is always conserved in a collision; kinetic energy usually is not"
+  ],
+  "sections": [
+    {
+      "t": "1. Momentum",
+      "rows": [
+        [
+          "What is momentum, and what is its unit?",
+          [
+            "**Momentum (p)** = mass × velocity:  **p = m·v**.",
+            "Unit: **kg·m/s**. Momentum is a **vector** in the same direction as the velocity.",
+            "Worked example: a 1000 kg car moving east at 20 m/s has p = 1000 × 20 = **20,000 kg·m/s east**."
+          ]
+        ],
+        [
+          "Can a slow, heavy object have more momentum than a fast, light one?",
+          [
+            "**Yes.** Momentum depends on both mass and velocity.",
+            "A 1000 kg car rolling at 1 m/s has p = 1000 kg·m/s. A 1 kg ball at 500 m/s has p = 500 kg·m/s. The slow car has more."
+          ]
+        ],
+        [
+          "Two identical carts roll toward each other at the same speed. What is their total momentum?",
+          [
+            "**Zero.** One momentum is positive and the other is negative, and they add to zero.",
+            "Always choose a positive direction and give every velocity a sign."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics G (New!)",
+          "Calculate linear momentum and impulse"
+        ]
+      ]
+    },
+    {
+      "t": "2. Impulse and the Impulse-Momentum Theorem",
+      "rows": [
+        [
+          "What is impulse, and how is it related to momentum?",
+          [
+            "**Impulse (J)** = force × time the force acts:  **J = F·Δt**. Unit: N·s (the same as kg·m/s).",
+            "**Impulse-momentum theorem:**  F·Δt = Δp = m·v_f - m·v_i. Impulse equals the **change** in momentum."
+          ]
+        ],
+        [
+          "A 0.15 kg baseball arrives at 40 m/s and is hit straight back at 50 m/s. The bat touches it for 0.0015 s. What are the change in momentum and the average force?",
+          [
+            "Take the incoming direction as positive: v_i = +40 m/s, v_f = -50 m/s.",
+            "Δp = m·(v_f - v_i) = 0.15 × (-50 - 40) = **-13.5 kg·m/s** (13.5 kg·m/s back toward the pitcher).",
+            "F = Δp / Δt = 13.5 / 0.0015 = **9000 N**.",
+            "Sense check: the change in velocity is 90 m/s, not 10 m/s, because the direction reversed."
+          ]
+        ],
+        [
+          "Which has the larger impulse on it: a ball that hits a wall and stops, or the same ball that bounces back?",
+          [
+            "The **bouncing** ball. Its velocity changes from +v to -v, a change of 2v. The stopping ball changes only by v.",
+            "Worked example: a 0.50 kg ball hits a wall at 4.0 m/s and rebounds at 4.0 m/s. Δp = 0.50 × (-4.0 - 4.0) = **-4.0 kg·m/s**, not zero."
+          ]
+        ],
+        [
+          "What does the area under a force-time graph represent?",
+          [
+            "The **impulse**, which equals the change in momentum."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics G (New!)",
+          "Calculate linear momentum and impulse"
+        ]
+      ],
+      "ixlNote": "Also use the Physics Classroom Concept Builders 'Being Impulsive About Momentum Change' and 'Impulse-Momentum Change Table'."
+    },
+    {
+      "t": "3. Collision Safety: Force and Time",
+      "rows": [
+        [
+          "How does an airbag reduce the force on a passenger?",
+          [
+            "The passenger's change in momentum (the impulse) is the **same** with or without the airbag: the passenger goes from moving to stopped.",
+            "The airbag makes the stop take a **longer time**. Since F = Δp / Δt, a longer Δt means a **smaller force**."
+          ]
+        ],
+        [
+          "A 70 kg passenger moving at 20 m/s is brought to rest. What is the average force if the stop takes 0.010 s (dashboard) or 0.20 s (airbag)?",
+          [
+            "Δp = 70 × (0 - 20) = -1400 kg·m/s. Size of impulse = 1400 N·s in both cases.",
+            "Dashboard: F = 1400 / 0.010 = **140,000 N**.",
+            "Airbag: F = 1400 / 0.20 = **7000 N**. Twenty times the time gives one-twentieth of the force."
+          ]
+        ],
+        [
+          "What other designs use the same idea?",
+          [
+            "Crumple zones, helmets and padding, bending your knees when landing, catching an egg with a moving hand, climbing ropes that stretch.",
+            "The engineering goal in NGSS HS-PS2-3 is to **increase the collision time** (and spread the force over a larger area)."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Grade 8 I.7",
+          "Collisions and car safety features"
+        ]
+      ]
+    },
+    {
+      "t": "4. Conservation of Momentum",
+      "rows": [
+        [
+          "What does the law of conservation of momentum say?",
+          [
+            "If no net external force acts on a system, the **total momentum before = total momentum after**.",
+            "**m₁·v₁ + m₂·v₂ = m₁·v₁' + m₂·v₂'**  (the ' marks values after the collision)."
+          ]
+        ],
+        [
+          "Why is momentum conserved in a collision?",
+          [
+            "By Newton's third law the two objects push on each other with equal and opposite forces for the same time.",
+            "So their impulses, and their momentum changes, are equal and opposite. What one object loses, the other gains."
+          ]
+        ],
+        [
+          "A 2.0 kg cart moving at 3.0 m/s hits a 1.0 kg cart at rest and they stick together. What is their velocity afterward?",
+          [
+            "System: both carts. Before: p = 2.0 × 3.0 + 1.0 × 0 = 6.0 kg·m/s.",
+            "After: the combined mass is 3.0 kg, so 6.0 = 3.0 × v', and v' = **2.0 m/s** in the original direction.",
+            "Sense check: the combined cart is slower than 3.0 m/s because the same momentum is shared by more mass."
+          ]
+        ],
+        [
+          "A 60 kg skater and a 40 kg skater stand at rest and push apart. The 40 kg skater moves at 3.0 m/s. How fast does the 60 kg skater move?",
+          [
+            "Before: total momentum = 0. After: 0 = 40 × (3.0) + 60 × v.",
+            "v = -120 / 60 = **-2.0 m/s** (2.0 m/s in the opposite direction).",
+            "This is **recoil**: the heavier object moves away more slowly."
+          ]
+        ],
+        [
+          "Is the momentum of a single falling ball conserved?",
+          [
+            "**No**, if the system is only the ball: gravity is an external force, so the ball's momentum increases.",
+            "Include Earth in the system and the total momentum is conserved. Always state the system."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics G.1",
+          "Conservation of momentum"
+        ]
+      ]
+    },
+    {
+      "t": "5. Types of Collisions",
+      "rows": [
+        [
+          "What is the difference between elastic and inelastic collisions?",
+          [
+            "**Elastic:** objects bounce apart and total **kinetic energy is conserved**.",
+            "**Inelastic:** some kinetic energy becomes thermal energy, sound, and deformation.",
+            "**Perfectly inelastic:** the objects **stick together** and move as one. This loses the most kinetic energy."
+          ]
+        ],
+        [
+          "In an inelastic collision, which is conserved: momentum, kinetic energy, both, or neither?",
+          [
+            "**Momentum is conserved. Kinetic energy is not.**",
+            "Worked example (the sticking carts above): KE before = ½ × 2.0 × 3.0² = 9.0 J. KE after = ½ × 3.0 × 2.0² = 6.0 J. **3.0 J** became thermal energy and sound, while momentum stayed at 6.0 kg·m/s."
+          ]
+        ],
+        [
+          "If an object's speed doubles, what happens to its momentum and its kinetic energy?",
+          [
+            "Momentum **doubles** (p = m·v). Kinetic energy becomes **four times** as large (KE = ½·m·v²)."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics G.1",
+          "Conservation of momentum"
+        ]
+      ],
+      "ixlNote": "Also use the Physics Classroom Concept Builders 'Keeping Track of Momentum - Hit and Stick Collisions' and 'Keeping Track of Momentum - Hit and Bounce Collisions'."
+    },
+    {
+      "t": "6. Labs and Measurement",
+      "rows": [
+        [
+          "In the colliding-carts lab, what is measured and what is compared?",
+          [
+            "Measure each cart's mass and its velocity before and after the collision (photogates, motion sensor, or video).",
+            "Calculate total momentum before and after:  p_total = m₁·v₁ + m₂·v₂, with signs.",
+            "**Independent variable:** cart masses or collision type (bounce or stick). **Dependent variable:** velocities after the collision.",
+            "Percent difference = |p_before - p_after| / p_before × 100%. Friction is the main reason it is not zero."
+          ]
+        ],
+        [
+          "In the egg-drop (or crumple-zone) design challenge, what makes a design successful?",
+          [
+            "It **increases the stopping time** and spreads the force, so the force on the egg stays below the breaking force.",
+            "Engineering cycle: define criteria and constraints, design, test, evaluate, **refine**, and test again. Record what changed and why."
+          ]
+        ]
+      ],
+      "ixl": [
+        [
+          "Physics A.2",
+          "Identify independent and dependent variables"
+        ],
+        [
+          "Physics A.4",
+          "Identify questions that can be investigated with a set of materials"
+        ],
+        [
+          "Physics B.4",
+          "Calculations with significant figures"
+        ]
+      ]
+    }
+  ],
+  "mnemonics": [
+    [
+      "p = m·v: momentum is 'mass in motion'",
+      "Deciding whether something has momentum (it must be moving) and how much."
+    ],
+    [
+      "Impulse changes momentum: F·Δt = m·Δv",
+      "Any problem with a force acting for a time."
+    ],
+    [
+      "More time, less force (for the same change in momentum)",
+      "Explaining airbags, padding, bent knees, crumple zones."
+    ],
+    [
+      "Before = after: total momentum in equals total momentum out",
+      "Every collision or explosion problem. Add the momenta with signs."
+    ],
+    [
+      "Bouncing means a bigger change in momentum than stopping",
+      "Comparing impulses when an object rebounds."
+    ]
+  ],
+  "summary": "Momentum is mass times velocity and has direction. A force acting for a time delivers an impulse, and the impulse equals the change in momentum. For a given change in momentum, stretching out the time shrinks the force, which is the idea behind every piece of collision-safety equipment. When objects interact with no outside net force, the momentum one loses is gained by the other, so the total is conserved in every collision and explosion, even when kinetic energy is not.",
+  "visuals": [
+    {
+      "fig": "m_ft",
+      "caption": "Force-time graph for a collision: the shaded area is the impulse.",
+      "rule": "area = F·Δt = Δp"
+    },
+    {
+      "fig": "m_soft",
+      "caption": "Two collisions with the same impulse (same area): the longer one has a much smaller peak force.",
+      "rule": "same Δp:  longer Δt gives smaller F"
+    },
+    {
+      "fig": "m_stick",
+      "caption": "Before and after a collision where the carts stick: the total momentum is 6.0 kg·m/s both times.",
+      "rule": "m₁·v₁ + m₂·v₂ = (m₁ + m₂)·v'"
+    },
+    {
+      "fig": "m_recoil",
+      "caption": "Two skaters push apart from rest: their momenta are equal and opposite, so the total stays zero.",
+      "rule": "0 = m₁·v₁' + m₂·v₂'"
+    }
+  ],
+  "noIxl": "Force-time graphs, collision classification, and the engineering design challenge have no dedicated IXL skill. Use the Physics Classroom Concept Builders: Momentum, Case Studies: Impulse and Force, Impulse-Momentum Change Table, Explosions - Law Enforcement, Keeping Track of Momentum (both versions).",
+  "objectives": [
+    [
+      "M1",
+      "Calculate the momentum of an object and the total momentum of a system, using signs for direction.",
+      "SEP 5"
+    ],
+    [
+      "M2",
+      "Apply the impulse-momentum theorem to find force, time, or change in velocity.",
+      "SEP 5"
+    ],
+    [
+      "M3",
+      "Explain how collision time affects force and evaluate safety designs.",
+      "HS-PS2-3; SEP 6"
+    ],
+    [
+      "M4",
+      "Use conservation of momentum to predict velocities after collisions and explosions.",
+      "HS-PS2-2; SEP 5"
+    ],
+    [
+      "M5",
+      "Classify collisions as elastic or inelastic by comparing kinetic energy before and after.",
+      "HS-PS2-2"
+    ],
+    [
+      "M6",
+      "Design, test, and refine a device that minimizes the force on an object in a collision.",
+      "HS-PS2-3; HS-ETS1-2"
+    ]
+  ],
+  "resources": [
+    [
+      "The Physics Classroom: Momentum and Its Conservation tutorial",
+      "https://www.physicsclassroom.com/class/momentum",
+      "Reading for impulse, collisions, and conservation of momentum."
+    ],
+    [
+      "The Physics Classroom: Concept Builders (Momentum and Collisions)",
+      "https://www.physicsclassroom.com/Concept-Builder/Momentum-Collisions-And-Explosions",
+      "Self-checking practice on impulse and collision analysis."
+    ],
+    [
+      "PhET simulation: Collision Lab",
+      "https://phet.colorado.edu/en/simulations/collision-lab",
+      "Set masses, velocities, and elasticity; watch the momentum vectors before and after."
+    ],
+    [
+      "Khan Academy: High School Physics",
+      "https://www.khanacademy.org/science/highschool-physics",
+      "Video lessons and mastery practice; open the unit that matches this topic."
+    ],
+    [
+      "OpenStax High School Physics, Chapter 8",
+      "https://openstax.org/details/books/physics",
+      "Momentum: impulse, conservation, elastic and inelastic collisions."
+    ],
+    [
+      "IXL Physics, section G; Grade 8 science I.7",
+      "https://www.ixl.com/science/physics",
+      "Momentum and impulse skill practice; goal is SmartScore 80+."
+    ]
+  ],
+  "practice": [
+    [
+      "What is the momentum of a 0.145 kg baseball thrown at 40 m/s?",
+      "p = 0.145 × 40 = 5.8 kg·m/s."
+    ],
+    [
+      "A 1200 kg car slows from 25 m/s to 10 m/s. What is its change in momentum?",
+      "Δp = 1200 × (10 - 25) = -18,000 kg·m/s."
+    ],
+    [
+      "If the car in the previous problem slows in 6.0 s, what average force acts on it?",
+      "F = -18,000 / 6.0 = -3000 N (3000 N opposite to the motion)."
+    ],
+    [
+      "A 0.060 kg tennis ball hits a wall at 30 m/s and rebounds at 25 m/s. Find the size of the impulse.",
+      "Δp = 0.060 × (-25 - 30) = -3.3 kg·m/s; impulse = 3.3 N·s."
+    ],
+    [
+      "A 3.0 kg cart at 4.0 m/s collides with and sticks to a 5.0 kg cart at rest. Find the final velocity.",
+      "12 = 8.0 × v'; v' = 1.5 m/s."
+    ],
+    [
+      "How much kinetic energy is lost in the previous collision?",
+      "Before: ½ × 3.0 × 16 = 24 J. After: ½ × 8.0 × 2.25 = 9.0 J. Lost: 15 J."
+    ],
+    [
+      "A 4.0 kg rifle fires a 0.010 kg bullet at 400 m/s. What is the rifle's recoil velocity?",
+      "0 = 0.010 × 400 + 4.0 × v; v = -1.0 m/s (backward)."
+    ],
+    [
+      "An 80 kg receiver running at 6.0 m/s is stopped by a tackle in 0.40 s. What average force stops him?",
+      "F = 80 × (0 - 6.0) / 0.40 = -1200 N (1200 N opposite to his motion)."
+    ]
+  ],
+  "realworld": [
+    "Airbags, seat belts that stretch, and crumple zones all increase stopping time to reduce force.",
+    "Helmets and running-shoe midsoles spread a collision over a longer time and a larger area.",
+    "Follow-through in baseball, golf, and tennis increases contact time, which increases the impulse and the ball's speed.",
+    "Rocket and jet propulsion: gas is thrown backward and the vehicle gains equal forward momentum.",
+    "Crash reconstruction uses conservation of momentum to work out the speeds before impact."
+  ],
+  "quiz": [
+    {
+      "q": "Two balls of equal mass hit a wall at the same speed. Ball A sticks to the wall. Ball B bounces straight back at nearly the same speed. Which ball receives the larger impulse from the wall?",
+      "c": [
+        "Ball A, because it stops completely",
+        "Ball B, because its momentum changes more",
+        "They receive the same impulse",
+        "Neither receives an impulse"
+      ],
+      "a": 1,
+      "why": "Ball A's velocity changes from v to 0. Ball B's changes from v to -v, about twice as much. Impulse equals the change in momentum, so B's is about double.",
+      "trap": "Thinking that stopping is the largest possible change.",
+      "obj": "M2"
+    },
+    {
+      "q": "A fast-moving truck hits a bug. Compared with the truck's change in momentum, the bug's change in momentum is:",
+      "c": [
+        "Much larger",
+        "Much smaller",
+        "The same size, in the opposite direction",
+        "Zero"
+      ],
+      "a": 2,
+      "why": "The forces are equal and opposite and act for the same time, so the impulses and momentum changes are equal and opposite. The bug's velocity changes enormously only because its mass is tiny.",
+      "trap": "Confusing change in momentum with change in velocity.",
+      "obj": "M4"
+    },
+    {
+      "q": "How does an airbag protect a passenger in a crash?",
+      "c": [
+        "It reduces the passenger's change in momentum",
+        "It reduces the impulse on the passenger",
+        "It increases the stopping time, which reduces the force",
+        "It increases the force so the passenger stops sooner"
+      ],
+      "a": 2,
+      "why": "The passenger goes from moving to stopped either way, so the change in momentum and the impulse are the same. The airbag spreads that impulse over a longer time, and F = Δp / Δt gets smaller.",
+      "trap": "Saying the airbag reduces the impulse or the momentum change.",
+      "obj": "M3"
+    },
+    {
+      "q": "Two identical carts roll toward each other at the same speed. What is the total momentum of the two-cart system?",
+      "c": [
+        "Twice the momentum of one cart",
+        "Zero",
+        "The momentum of one cart",
+        "It cannot be determined"
+      ],
+      "a": 1,
+      "why": "Momentum is a vector. The carts have equal sizes of momentum in opposite directions, so the total is zero.",
+      "trap": "Adding momenta without signs.",
+      "obj": "M1"
+    },
+    {
+      "q": "Two clay balls collide and stick together. Which statement is correct?",
+      "c": [
+        "Momentum and kinetic energy are both conserved",
+        "Momentum is conserved; kinetic energy is not",
+        "Kinetic energy is conserved; momentum is not",
+        "Neither is conserved"
+      ],
+      "a": 1,
+      "why": "Momentum is conserved in every collision with no outside net force. In an inelastic collision some kinetic energy becomes thermal energy, sound, and deformation.",
+      "trap": "Assuming that if momentum is conserved, kinetic energy must be too.",
+      "obj": "M5"
+    },
+    {
+      "q": "A 2.0 kg cart moving at 3.0 m/s hits a 1.0 kg cart at rest. They stick together. What is their speed afterward?",
+      "c": [
+        "1.0 m/s",
+        "1.5 m/s",
+        "2.0 m/s",
+        "3.0 m/s"
+      ],
+      "a": 2,
+      "why": "Momentum before = 2.0 × 3.0 = 6.0 kg·m/s. After, the mass is 3.0 kg: v' = 6.0 / 3.0 = 2.0 m/s.",
+      "trap": "Averaging the two speeds (1.5 m/s) or forgetting to add the masses.",
+      "obj": "M4"
+    },
+    {
+      "q": "A car doubles its speed. What happens to its momentum and its kinetic energy?",
+      "c": [
+        "Both double",
+        "Momentum doubles; kinetic energy is four times as large",
+        "Momentum is four times as large; kinetic energy doubles",
+        "Both are four times as large"
+      ],
+      "a": 1,
+      "why": "p = m·v depends on v, so it doubles. KE = ½·m·v² depends on v squared, so it becomes 2² = 4 times as large.",
+      "trap": "Treating momentum and kinetic energy as the same quantity.",
+      "obj": "M5"
+    },
+    {
+      "q": "A 0.50 kg ball hits a wall at 4.0 m/s and bounces straight back at 4.0 m/s. What is the size of its change in momentum?",
+      "c": [
+        "0 kg·m/s",
+        "2.0 kg·m/s",
+        "4.0 kg·m/s",
+        "8.0 kg·m/s"
+      ],
+      "a": 2,
+      "why": "Δp = m·(v_f - v_i) = 0.50 × (-4.0 - 4.0) = -4.0 kg·m/s. The direction reversed, so the velocity changed by 8.0 m/s.",
+      "trap": "Subtracting the speeds (4.0 - 4.0 = 0) and ignoring direction.",
+      "obj": "M2"
+    },
+    {
+      "q": "A 60 kg skater and a 40 kg skater push off each other from rest. The 40 kg skater moves away at 3.0 m/s. How fast does the 60 kg skater move?",
+      "c": [
+        "2.0 m/s in the opposite direction",
+        "3.0 m/s in the opposite direction",
+        "4.5 m/s in the opposite direction",
+        "2.0 m/s in the same direction"
+      ],
+      "a": 0,
+      "why": "Total momentum starts at zero and stays zero: 40 × 3.0 = 60 × v, so v = 2.0 m/s the other way.",
+      "trap": "Thinking both skaters must have the same speed because the forces are equal.",
+      "obj": "M4"
+    },
+    {
+      "q": "Which has more momentum: a 1000 kg car rolling at 1 m/s, or a 1 kg ball moving at 500 m/s?",
+      "c": [
+        "The ball, because it is much faster",
+        "The car",
+        "They have equal momentum",
+        "Neither has momentum"
+      ],
+      "a": 1,
+      "why": "Car: 1000 × 1 = 1000 kg·m/s. Ball: 1 × 500 = 500 kg·m/s. Momentum depends on mass as well as speed.",
+      "trap": "Judging momentum by speed alone.",
+      "obj": "M1"
+    }
+  ]
+}
