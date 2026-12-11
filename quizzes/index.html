@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Physics most-missed quiz</title>
+<meta name="claude:search" content="Interactive multiple-choice quiz for 11th grade physics covering kinematics, projectile motion, Newton's laws, momentum, and work and energy. Each unit has ten questions built around common student misconceptions, with an explanation and the usual mistake shown after every answer. Students pick a unit, answer, review what they missed and retry. A practice test, concept check or misconception quiz for first-semester mechanics.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column, like a single quiz sheet. Unit tabs on top, one question at a time, a ten-cell answer strip as the progress record. */
+:root {
+  --bg: #f3f5f9; --surface: #ffffff; --ink: #16233f; --muted: #5a6680; --line: #d3dae6;
+  --accent: #1f3864; --accent-ink: #ffffff; --tint: #e4ebf7;
+  --good: #1f7a4d; --good-bg: #e3f3ea; --bad: #b3372b; --bad-bg: #fbe9e6;
+  --display: "Space Grotesk", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1522; --surface: #182132; --ink: #e8edf7; --muted: #9aa7bf; --line: #2c3a52;
+  --accent: #9dbcf2; --accent-ink: #0f1522; --tint: #22304a;
+  --good: #6fd29f; --good-bg: #173426; --bad: #f19a8f; --bad-bg: #3b1e1b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1522; --surface: #182132; --ink: #e8edf7; --muted: #9aa7bf; --line: #2c3a52;
+  --accent: #9dbcf2; --accent-ink: #0f1522; --tint: #22304a;
+  --good: #6fd29f; --good-bg: #173426; --bad: #f19a8f; --bad-bg: #3b1e1b; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); margin: 0 }
+.wrap { max-width: 44rem; margin: 0 auto; padding-block: 1.75rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 1.25rem }
+h1 { font: 700 1.6rem/1.15 var(--display); margin: 0; text-wrap: balance }
+.lede { color: var(--muted); margin: .35rem 0 0; max-width: 60ch }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem }
+.tab { font: 500 .9rem/1.2 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: .5rem .85rem; cursor: pointer; display: inline-flex; gap: .5rem; align-items: baseline }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.tab small { font-size: .75rem; opacity: .75; font-variant-numeric: tabular-nums }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0 }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap }
+.eyebrow { font: 600 .75rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.strip { display: flex; gap: 4px }
+.strip i { width: 18px; height: 8px; border-radius: 2px; background: var(--line); display: block }
+.strip i.now { background: var(--accent) } .strip i.ok { background: var(--good) } .strip i.no { background: var(--bad) }
+.q { font: 500 1.2rem/1.4 var(--display); margin: 0; text-wrap: balance }
+sub { font-size: .72em; line-height: 0 }
+.choices { display: flex; flex-direction: column; gap: .5rem }
+.choice { text-align: left; font: 400 1rem/1.45 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: .7rem .85rem; cursor: pointer; display: flex; gap: .7rem; align-items: baseline; width: 100% }
+.choice b { font: 600 .8rem/1 var(--body); color: var(--muted); flex: none; width: 1rem }
+.choice:hover:not(:disabled) { border-color: var(--accent); background: var(--tint) }
+.choice:disabled { cursor: default; opacity: 1 }
+.choice.right { border-color: var(--good); background: var(--good-bg) } .choice.right b { color: var(--good) }
+.choice.wrong { border-color: var(--bad); background: var(--bad-bg) } .choice.wrong b { color: var(--bad) }
+.choice span.tag { margin-left: auto; font: 600 .75rem/1.4 var(--body); flex: none }
+.choice.right .tag { color: var(--good) } .choice.wrong .tag { color: var(--bad) }
+.fb { border-top: 1px solid var(--line); padding-top: 1rem; display: flex; flex-direction: column; gap: .5rem }
+.fb p { margin: 0; max-width: 62ch }
+.fb .verdict { font: 700 1rem/1.3 var(--display) } .verdict.ok { color: var(--good) } .verdict.no { color: var(--bad) }
+.fb .trap { color: var(--muted); font-size: .92rem }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center }
+.btn { font: 600 .95rem/1 var(--body); border-radius: 8px; padding: .75rem 1.1rem; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink) }
+.btn.ghost { background: transparent; color: var(--accent) }
+.hint { color: var(--muted); font-size: .82rem; margin: 0 }
+.score { font: 700 2.6rem/1 var(--display); font-variant-numeric: tabular-nums; margin: 0 }
+.score small { font: 500 1rem/1 var(--body); color: var(--muted); margin-left: .5rem }
+.missed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9rem }
+.missed li { border-left: 3px solid var(--bad); padding-left: .8rem }
+.missed p { margin: 0 0 .2rem; max-width: 62ch } .missed .mq { font-weight: 600 } .missed .ma { color: var(--good) } .missed .mt { color: var(--muted); font-size: .92rem }
+h2 { font: 700 1.05rem/1.2 var(--display); margin: .25rem 0 0 }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+@media (max-width: 480px) { .sheet { padding: 1rem } .q { font-size: 1.08rem } .strip i { width: 14px } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Physics most-missed quiz</h1>
+    <p class="lede">Ten questions per unit, each built around a mistake students make often. Answer, read why, then retry the ones you missed. Aim for 8 out of 10.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Units"></nav>
+  <main class="sheet" id="sheet" aria-live="polite"></main>
+  <p class="hint">Keyboard: press 1 to 4 to answer, Enter for the next question. Best scores are saved on this device only.</p>
+</div>
+<script>
+const UNITS = [{"id":"kinematics","num":1,"title":"Kinematics","question":"How can we describe and predict where an object will be and how fast it will be moving?","quiz":[{"q":"A ball is thrown straight up. At the very top of its path, what is its acceleration?","c":["Zero, because it has stopped","9.8 m/s² downward","9.8 m/s² upward","It depends on how hard it was thrown"],"a":1,"why":"Gravity acts the whole time, so the acceleration stays 9.8 m/s² down. Only the velocity is zero at the top.","trap":"Treating zero velocity as zero acceleration."},{"q":"A runner completes one full lap of a 400 m track in 80 s and finishes where she started. What is her average velocity?","c":["5.0 m/s","0 m/s","0.2 m/s","10 m/s"],"a":1,"why":"Her displacement is zero because she ends where she began, so average velocity = 0 ÷ 80 = 0. Her average speed is 5.0 m/s.","trap":"Using distance (400 m) where displacement is needed."},{"q":"A car has velocity −10 m/s and acceleration −2 m/s². What is the car doing?","c":["Slowing down","Speeding up","Moving at constant velocity","Turning around"],"a":1,"why":"Velocity and acceleration have the same sign, so the car speeds up, moving in the negative direction.","trap":"Assuming a negative acceleration always means slowing down."},{"q":"A position-time graph is a straight line sloping downward. What is the object doing?","c":["Slowing down","Moving downhill","Moving at constant velocity in the negative direction","Accelerating in the negative direction"],"a":2,"why":"A straight line has a constant slope, so the velocity is constant. The negative slope gives the direction.","trap":"Reading a downward line as \"slowing down\" or as the shape of the path."},{"q":"A velocity-time graph is a horizontal line at +4 m/s. What is the object doing?","c":["Sitting at rest","Moving at a constant 4 m/s","Speeding up steadily","Staying 4 m from the start"],"a":1,"why":"A flat velocity-time line means the velocity is not changing. Its height says the velocity is 4 m/s, so the object is moving.","trap":"Reading a velocity-time graph as if it were a position-time graph."},{"q":"A bowling ball and a tennis ball are dropped from the same height at the same time. Ignoring air resistance, which lands first?","c":["The bowling ball","The tennis ball","They land at the same time","It depends on the height"],"a":2,"why":"All objects in free fall have the same acceleration, 9.8 m/s² down, whatever their mass.","trap":"Believing heavier objects fall faster."},{"q":"A car starts from rest with constant acceleration. Compared with the distance it covers in the first 2 s, how far does it travel in the first 4 s?","c":["The same distance","Twice as far","Three times as far","Four times as far"],"a":3,"why":"From rest, d = ½at². Doubling the time multiplies t² by four.","trap":"Assuming distance grows in step with time when the object is accelerating."},{"q":"What does the area under a velocity-time graph represent?","c":["Acceleration","Displacement","Average speed","Final velocity"],"a":1,"why":"Area = velocity × time = displacement. Acceleration is the slope, not the area.","trap":"Mixing up slope and area."},{"q":"On a position-time graph, the lines for car A and car B cross. What is true at that moment?","c":["They have the same velocity","They are at the same position","They have the same acceleration","They have travelled the same distance"],"a":1,"why":"The graph plots position, so crossing lines mean the same position at the same time. Their slopes (velocities) can be different.","trap":"Reading the crossing point as equal speed."},{"q":"A ball is thrown straight up at 15 m/s. Ignoring air resistance, how fast is it moving when it returns to the thrower's hand?","c":["0 m/s","Less than 15 m/s","15 m/s","More than 15 m/s"],"a":2,"why":"The motion is symmetric. Gravity removes 9.8 m/s each second going up and gives it back coming down, so it returns at 15 m/s downward.","trap":"Thinking the ball loses speed over the trip without air resistance."}]},{"id":"projectile","num":2,"title":"Projectile Motion","question":"Why does a launched object follow a curved path, and how can we predict where it lands?","quiz":[{"q":"A bullet is fired horizontally over level ground. At the same instant, a second bullet is dropped from the same height. Ignoring air resistance, which hits the ground first?","c":["The dropped bullet","The fired bullet","They hit at the same time","It depends on the speed of the fired bullet"],"a":2,"why":"Both start with zero vertical velocity and fall with the same 9.8 m/s² acceleration. Horizontal speed does not change the fall time.","trap":"Thinking that moving sideways keeps an object in the air longer."},{"q":"A ball is launched at an angle. At the top of its path, its velocity is","c":["zero","horizontal and equal to vₓ","pointing straight down","equal to its launch velocity"],"a":1,"why":"Only the vertical part of the velocity is zero at the top. The horizontal part never changes.","trap":"Saying the velocity is zero at the top, as it is for a straight-up throw."},{"q":"What is the acceleration of a projectile at the top of its path?","c":["Zero","9.8 m/s² downward","9.8 m/s² in the direction of motion","Less than 9.8 m/s², because it is turning around"],"a":1,"why":"Gravity is the only force for the whole flight, so the acceleration is 9.8 m/s² down at every point.","trap":"Assuming the acceleration drops to zero where the vertical velocity is zero."},{"q":"Ignoring air resistance, what happens to the horizontal velocity of a projectile during its flight?","c":["It decreases steadily","It increases as the object falls","It stays constant","It decreases going up and increases coming down"],"a":2,"why":"No horizontal force acts, so there is no horizontal acceleration and vₓ stays the same.","trap":"Thinking the object needs a forward force to keep moving forward."},{"q":"A plane flying level at constant velocity drops a package. Ignoring air resistance, where is the package when it hits the ground?","c":["Far behind the plane","Directly below the plane","Ahead of the plane","Directly below the point where it was released"],"a":1,"why":"The package keeps the plane's horizontal velocity, so it stays under the plane while it falls.","trap":"Thinking the package loses its forward motion when released."},{"q":"After a ball leaves a thrower's hand, which forces act on it? (Ignore air resistance.)","c":["Gravity only","Gravity and the force of the throw","The force of the throw only","Gravity, plus a forward force that fades away"],"a":0,"why":"The hand stops pushing at release. A force needs contact (or gravity), and only gravity is left.","trap":"Believing the \"force of the throw\" travels with the ball."},{"q":"Two balls are launched at the same speed, one at 30° and one at 60°, over level ground. Which lands farther away?","c":["The 30° ball","The 60° ball","They land the same distance away","Not enough information"],"a":2,"why":"Angles that add to 90° give the same range. The 60° ball goes higher and stays up longer, but has less horizontal speed.","trap":"Assuming the steeper or the flatter launch must travel farther."},{"q":"A ball rolls off a table at 2 m/s. A second ball rolls off the same table at 4 m/s. Compared with the first, the second ball","c":["is in the air twice as long","is in the air half as long","is in the air the same time and lands twice as far","is in the air the same time and lands the same distance"],"a":2,"why":"The table height sets the fall time, so both take the same time. Range = vₓt, so double the speed gives double the range.","trap":"Linking horizontal speed to time in the air."},{"q":"A ball is launched at 20 m/s at 30° above horizontal. What is the vertical component of its velocity?","c":["20 m/s","17.3 m/s","10 m/s","9.8 m/s"],"a":2,"why":"v_y = v sin θ = 20 × sin 30° = 10 m/s. The 17.3 m/s value is the horizontal component.","trap":"Swapping sine and cosine."},{"q":"Over level ground with no air resistance, which launch angle gives the greatest range?","c":["30°","45°","60°","90°"],"a":1,"why":"45° is the best balance of horizontal speed and time in the air. A 90° launch goes straight up and lands where it started.","trap":"Choosing a steeper angle because it stays in the air longest."}]},{"id":"newton","num":3,"title":"Newton's Laws","question":"How do the forces on an object decide what its motion will do next?","quiz":[{"q":"A box slides across a floor at a constant velocity while being pushed. What is true about the forces on it?","c":["The push is greater than friction","The push equals friction, so the net force is zero","Friction is greater than the push","There is a net force in the direction of motion"],"a":1,"why":"Constant velocity means zero acceleration, so the net force is zero and the push exactly balances friction.","trap":"Believing a net force is needed to keep something moving."},{"q":"A large truck collides head-on with a small car. Compared with the force the truck exerts on the car, the force the car exerts on the truck is","c":["smaller","the same size","larger","zero, because the car is lighter"],"a":1,"why":"Third-law forces are always equal in size. The car is damaged more because its smaller mass gives it a larger acceleration.","trap":"Assuming the bigger or faster object pushes harder."},{"q":"A book rests on a table. Which force is the third-law partner of the Earth's gravitational pull on the book?","c":["The table pushing up on the book","The book pushing down on the table","The book pulling up on the Earth","The floor pushing up on the table"],"a":2,"why":"Swap the objects: \"Earth pulls book\" pairs with \"book pulls Earth\". The normal force is a different kind of force acting on the same object.","trap":"Calling weight and normal force an action-reaction pair."},{"q":"A hockey puck is given a push on frictionless ice and then released. What happens next?","c":["It slows down and stops","It moves at constant velocity","It speeds up","It stops as soon as the push ends"],"a":1,"why":"With no net force, the puck keeps the velocity it had when the push ended (first law).","trap":"Thinking objects naturally come to rest."},{"q":"An astronaut travels from the Earth to the Moon. What happens to her mass and her weight?","c":["Both decrease","Mass stays the same; weight decreases","Mass decreases; weight stays the same","Both stay the same"],"a":1,"why":"Mass is the amount of matter and does not change. Weight is the pull of gravity, which is weaker on the Moon.","trap":"Using mass and weight as the same thing."},{"q":"You stand on a scale in an elevator that is moving upward at constant speed. The scale reads","c":["more than your normal weight","less than your normal weight","your normal weight","zero"],"a":2,"why":"Constant speed means zero acceleration, so the normal force equals your weight. The reading changes only while the elevator accelerates.","trap":"Linking the scale reading to the direction of motion and not to the acceleration."},{"q":"You push horizontally on a heavy crate with 20 N and it does not move. How large is the friction force on the crate?","c":["0 N","Less than 20 N","Exactly 20 N","More than 20 N"],"a":2,"why":"The crate is not accelerating, so the forces balance. Static friction matches the push, up to its maximum.","trap":"Thinking friction must be larger than the push to hold the crate still."},{"q":"The net force on a cart is doubled and its mass is also doubled. Its acceleration","c":["doubles","is cut in half","stays the same","becomes four times larger"],"a":2,"why":"a = F_net ÷ m. Doubling the top and the bottom leaves the ratio unchanged.","trap":"Tracking only one of the two changes."},{"q":"A skydiver is falling at terminal velocity. What is the net force on her?","c":["Equal to her weight, downward","Zero","Upward, because air resistance wins","It keeps increasing"],"a":1,"why":"Terminal velocity is a constant velocity, so the net force is zero: air resistance equals her weight.","trap":"Thinking that falling means a net downward force."},{"q":"A ball is thrown straight up. While it is rising (ignore air resistance), which forces act on it?","c":["Gravity down and the throwing force up","Only the throwing force up","Only gravity, downward","No forces until it starts to fall"],"a":2,"why":"Once the ball leaves the hand, the hand no longer touches it. Gravity is the only force, and it slows the ball.","trap":"Adding a \"force of motion\" in the direction the ball travels."}]},{"id":"momentum","num":4,"title":"Momentum","question":"Why is momentum conserved in collisions, and how can we use that to make collisions safer?","quiz":[{"q":"A rubber ball and a lump of clay have the same mass and hit a wall at the same speed. The ball bounces back; the clay sticks. Which has the larger change in momentum?","c":["The clay, because it stops completely","The ball, because its velocity reverses","They are equal","Neither changes momentum"],"a":1,"why":"The clay goes from mv to 0. The ball goes from mv to nearly −mv, almost twice the change.","trap":"Ignoring direction when the velocity reverses."},{"q":"A truck and a small car collide head-on. Compared with the truck's change in momentum, the car's change in momentum is","c":["larger in size","smaller in size","equal in size and opposite in direction","equal in size and in the same direction"],"a":2,"why":"They exert equal and opposite forces on each other for the same time, so the impulses are equal and opposite. The car has the larger change in velocity.","trap":"Confusing change in velocity with change in momentum."},{"q":"How does an airbag protect a passenger in a crash?","c":["It reduces the passenger's change in momentum","It reduces the impulse on the passenger","It increases the stopping time, which reduces the force","It reduces the passenger's mass"],"a":2,"why":"The change in momentum (and so the impulse) is the same either way. Spreading it over a longer time makes the force smaller.","trap":"Saying the airbag reduces the impulse or the momentum change."},{"q":"Two identical carts move toward each other at the same speed. What is the total momentum of the two-cart system?","c":["Twice the momentum of one cart","Zero","Equal to the momentum of one cart","It cannot be found without the masses"],"a":1,"why":"Momentum is a vector. The two momenta are equal in size and opposite in direction, so they add to zero.","trap":"Adding momenta as if they had no direction."},{"q":"Two cars collide and stick together. During the collision (ignore friction with the road), which is true?","c":["Momentum and kinetic energy are both conserved","Momentum is conserved; kinetic energy is not","Kinetic energy is conserved; momentum is not","Neither is conserved"],"a":1,"why":"Momentum is conserved in every collision with no net external force. In a sticking collision, some kinetic energy becomes thermal energy, sound and deformation.","trap":"Thinking momentum is \"lost\" when objects crumple or stick."},{"q":"A cannon at rest fires a cannonball. Compared with the momentum of the ball, the momentum of the recoiling cannon is","c":["much smaller, because the cannon moves slowly","equal in size and opposite in direction","larger, because the cannon has more mass","zero"],"a":1,"why":"The total momentum was zero before firing, so it is zero after. The cannon's large mass and small speed give the same size momentum as the ball.","trap":"Judging momentum by speed alone."},{"q":"A car doubles its speed. What happens to its momentum?","c":["It stays the same","It doubles","It becomes four times larger","It is cut in half"],"a":1,"why":"p = mv, so momentum is directly proportional to speed. It is kinetic energy that becomes four times larger.","trap":"Mixing up momentum (mv) with kinetic energy (½mv²)."},{"q":"An egg is thrown at the same speed into a brick wall and into a hanging bedsheet. Why does it survive the sheet?","c":["The sheet gives the egg a smaller change in momentum","The sheet takes more time to stop the egg, so the force is smaller","The sheet gives the egg a smaller impulse","The egg has less momentum when it hits the sheet"],"a":1,"why":"The egg stops in both cases, so the change in momentum and the impulse are the same. The sheet stretches the stopping time, lowering the force.","trap":"Saying the soft surface changes the impulse."},{"q":"A ball is dropped and speeds up as it falls. Is the ball's momentum conserved?","c":["Yes, momentum is always conserved","No, because gravity is an external force on the ball","Yes, because nothing touches the ball","No, because momentum is never conserved for falling objects, even counting the Earth"],"a":1,"why":"Conservation applies to a system with no net external force. For the ball alone, gravity is external. The ball and the Earth together do conserve momentum.","trap":"Applying conservation without checking the system for external forces."},{"q":"A 2 kg cart moving at 3 m/s hits a 1 kg cart at rest, and they stick together. What is their speed after the collision?","c":["1 m/s","2 m/s","3 m/s","6 m/s"],"a":1,"why":"Momentum before = (2)(3) = 6 kg·m/s. After: (2 + 1)v = 6, so v = 2 m/s.","trap":"Forgetting to add the masses on the \"after\" side."}]},{"id":"energy","num":5,"title":"Work and Energy","question":"Where does energy go when things move, and how can we keep track of all of it?","quiz":[{"q":"A waiter carries a tray across a level room at constant speed. How much work does the upward force from his hand do on the tray?","c":["A positive amount, since he is holding it up","Zero","A negative amount","It depends on how heavy the tray is"],"a":1,"why":"The upward force is perpendicular to the horizontal motion, so W = Fd cos 90° = 0.","trap":"Equating effort or tiredness with work."},{"q":"A student holds a 100 N barbell still above her head for 10 s. How much work does she do on the barbell?","c":["1000 J","100 J","10 J","0 J"],"a":3,"why":"Work needs a displacement. The barbell does not move, so no work is done on it.","trap":"Multiplying force by time as if that gave work."},{"q":"A car's speed doubles. What happens to its kinetic energy?","c":["It doubles","It triples","It becomes four times larger","It stays the same"],"a":2,"why":"KE = ½mv². Doubling v multiplies v² by four. This is also why the braking distance is four times longer.","trap":"Treating kinetic energy as proportional to speed."},{"q":"Two identical balls start from the same height. One is dropped; the other slides down a frictionless ramp. How do their speeds at the bottom compare?","c":["The dropped ball is faster","The ramp ball is faster","They have the same speed","It depends on the ramp angle"],"a":2,"why":"Both lose the same height, so both turn the same potential energy into kinetic energy. The ramp ball takes longer but arrives at the same speed.","trap":"Thinking the path changes the energy, or mixing up time with speed."},{"q":"A ball is thrown straight up (ignore air resistance). At the top of its path, which is true?","c":["Its total energy is zero","Its kinetic energy is zero and its total mechanical energy is unchanged","Its potential energy is zero","It has lost energy to gravity"],"a":1,"why":"All the kinetic energy has become potential energy. Gravity moves energy between KE and PE; it does not remove it.","trap":"Thinking energy is used up when the ball stops."},{"q":"A box slides across a rough floor and stops. What happened to its kinetic energy?","c":["It was destroyed","It became potential energy","It became thermal energy in the box and the floor","It is still in the box as kinetic energy"],"a":2,"why":"Friction does negative work and turns kinetic energy into thermal energy. Energy is conserved; it has changed form.","trap":"Saying energy disappears when friction acts."},{"q":"Two students of equal weight climb the same staircase. Ana takes 5 s and Ben takes 10 s. Which is true?","c":["Ana does more work","Ben does more work","They do the same work, and Ana has more power","They do the same work with the same power"],"a":2,"why":"Work = weight × height is the same for both. Power = work ÷ time, so the faster climber has twice the power.","trap":"Mixing up work and power."},{"q":"A crate is lifted 2 m straight up. An identical crate is pushed up a long frictionless ramp to the same 2 m height. Which gains more gravitational potential energy?","c":["The lifted crate","The ramp crate, because it travels farther","They gain the same amount","Neither gains any"],"a":2,"why":"PE = mgh depends only on the vertical height gained, not on the path.","trap":"Using the path length where the height is needed."},{"q":"A 1 kg ball and a 2 kg ball are dropped from the same height (ignore air resistance). Just before landing, which is true?","c":["Same speed and same kinetic energy","Same speed; the 2 kg ball has more kinetic energy","The 2 kg ball is faster and has more kinetic energy","The 1 kg ball is faster"],"a":1,"why":"The mass cancels in mgh = ½mv², so the speeds match. Kinetic energy still depends on mass, so the 2 kg ball has twice as much.","trap":"Thinking the heavier ball falls faster, or that equal speed means equal energy."},{"q":"A sled slides to the right across rough ground. What is the sign of the work done on the sled by friction?","c":["Positive","Negative","Zero","It depends on the mass of the sled"],"a":1,"why":"Friction points opposite to the motion, so cos 180° = −1 and the work is negative. It takes kinetic energy away from the sled.","trap":"Assuming work is always positive."}]}];
+const $ = (id) => document.getElementById(id);
+// Text helper: writes v_y, F_net, vᵢ and vₓ with real subscripts.
+function setText(e, text) {
+  const re = /([ᵢₓ])|(?<=[A-Za-z])_([A-Za-z]+)/g; let last = 0, m; text = String(text);
+  while ((m = re.exec(text))) {
+    if (m.index > last) e.append(text.slice(last, m.index));
+    const s = document.createElement('sub'); s.textContent = m[1] ? (m[1] === 'ᵢ' ? 'i' : 'x') : m[2]; e.append(s); last = re.lastIndex;
+  }
+  if (last < text.length) e.append(text.slice(last));
+}
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) setText(e, text); return e; };
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('physics-quiz-best') || '{}'); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem('physics-quiz-best', JSON.stringify(v)); } catch (e) {} },
+};
+let best = store.get();
+let S = null; // { unit, order: [question indexes], shuffles: [[choice indexes]], i, picks: [choice index or null], marks: [bool] }
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function start(unitId, only) {
+  const unit = UNITS.find((u) => u.id === unitId) || UNITS[0];
+  const order = only && only.length ? only : unit.quiz.map((_, i) => i);
+  S = { unit, order, retry: !!(only && only.length), shuffles: order.map((qi) => shuffle(unit.quiz[qi].c.map((_, i) => i))), i: 0, picks: order.map(() => null), marks: order.map(() => null) };
+  drawTabs(); draw();
+}
+function drawTabs() {
+  const t = $('tabs'); t.textContent = '';
+  UNITS.forEach((u) => {
+    const b = el('button', 'tab'); b.type = 'button'; b.id = 'tab-' + u.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(u.id === S.unit.id));
+    b.append(el('span', null, u.num + '. ' + u.title));
+    b.append(el('small', null, best[u.id] != null ? 'best ' + best[u.id] + '/10' : 'not tried'));
+    b.onclick = () => { if (location.hash !== '#' + u.id) location.hash = u.id; else start(u.id); };
+    t.append(b);
+  });
+}
+function strip() {
+  const s = el('div', 'strip'); s.setAttribute('role', 'img');
+  const done = S.marks.filter((m) => m != null).length;
+  s.setAttribute('aria-label', done + ' of ' + S.order.length + ' answered, ' + S.marks.filter(Boolean).length + ' correct');
+  S.order.forEach((_, k) => { const c = el('i'); if (S.marks[k] === true) c.className = 'ok'; else if (S.marks[k] === false) c.className = 'no'; else if (k === S.i) c.className = 'now'; s.append(c); });
+  return s;
+}
+function draw() {
+  const sheet = $('sheet'); sheet.textContent = '';
+  if (S.i >= S.order.length) return drawEnd(sheet);
+  const q = S.unit.quiz[S.order[S.i]], sh = S.shuffles[S.i], pick = S.picks[S.i];
+  const meta = el('div', 'meta');
+  meta.append(el('span', 'eyebrow', S.unit.title + (S.retry ? ' · retry' : '') + ' · question ' + (S.i + 1) + ' of ' + S.order.length), strip());
+  const list = el('div', 'choices');
+  sh.forEach((ci, k) => {
+    const b = el('button', 'choice'); b.type = 'button'; b.id = 'choice-' + k;
+    b.append(el('b', null, String(k + 1)), el('span', null, q.c[ci]));
+    if (pick != null) {
+      b.disabled = true;
+      if (ci === q.a) { b.classList.add('right'); b.append(el('span', 'tag', 'Correct answer')); }
+      else if (ci === pick) { b.classList.add('wrong'); b.append(el('span', 'tag', 'Your answer')); }
+    } else b.onclick = () => answer(ci);
+    list.append(b);
+  });
+  sheet.append(meta, el('p', 'q', q.q), list);
+  if (pick != null) {
+    const ok = pick === q.a, fb = el('div', 'fb');
+    fb.append(el('p', 'verdict ' + (ok ? 'ok' : 'no'), ok ? 'Correct.' : 'Not quite.'), el('p', null, q.why), el('p', 'trap', 'Common mistake: ' + q.trap));
+    const next = el('button', 'btn', S.i + 1 < S.order.length ? 'Next question' : 'See results'); next.type = 'button'; next.id = 'next';
+    next.onclick = () => { S.i++; draw(); };
+    const r = el('div', 'row'); r.append(next); fb.append(r); sheet.append(fb); next.focus();
+  }
+}
+function answer(ci) {
+  if (S.picks[S.i] != null) return;
+  S.picks[S.i] = ci; S.marks[S.i] = ci === S.unit.quiz[S.order[S.i]].a;
+  draw();
+}
+function drawEnd(sheet) {
+  const right = S.marks.filter(Boolean).length, total = S.order.length;
+  if (!S.retry && (best[S.unit.id] == null || right > best[S.unit.id])) { best[S.unit.id] = right; store.set(best); drawTabs(); }
+  const meta = el('div', 'meta'); meta.append(el('span', 'eyebrow', S.unit.title + (S.retry ? ' · retry results' : ' · results')), strip());
+  const score = el('p', 'score', right + ' / ' + total);
+  score.append(el('small', null, S.retry ? 'on the questions you had missed' : right >= 8 ? 'Target met.' : 'Target is 8 out of 10.'));
+  sheet.append(meta, score);
+  const missedIdx = S.order.filter((_, k) => !S.marks[k]);
+  if (missedIdx.length) {
+    sheet.append(el('h2', null, 'Review what you missed'));
+    const ul = el('ul', 'missed');
+    missedIdx.forEach((qi) => { const q = S.unit.quiz[qi], li = el('li'); li.append(el('p', 'mq', q.q), el('p', 'ma', 'Answer: ' + q.c[q.a]), el('p', null, q.why), el('p', 'mt', 'Common mistake: ' + q.trap)); ul.append(li); });
+    sheet.append(ul);
+  } else sheet.append(el('p', null, 'Every answer correct. Try the next unit, or explain each answer aloud to a partner.'));
+  const r = el('div', 'row');
+  if (missedIdx.length) { const b = el('button', 'btn', 'Retry the ' + missedIdx.length + ' I missed'); b.type = 'button'; b.id = 'retry-missed'; b.onclick = () => start(S.unit.id, missedIdx); r.append(b); }
+  const all = el('button', 'btn' + (missedIdx.length ? ' ghost' : ''), 'Restart all 10'); all.type = 'button'; all.id = 'restart'; all.onclick = () => start(S.unit.id); r.append(all);
+  sheet.append(r);
+}
+document.addEventListener('keydown', (e) => {
+  if (!S || S.i >= S.order.length || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (S.picks[S.i] == null && e.key >= '1' && e.key <= '4') { const ci = S.shuffles[S.i][Number(e.key) - 1]; if (ci != null) answer(ci); }
+});
+const fromHash = () => start((location.hash || '').slice(1));
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
